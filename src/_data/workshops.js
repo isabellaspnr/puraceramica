@@ -535,7 +535,7 @@ module.exports = {
     enImageAlt: "Modern Kintsugi workshop at PURACERÂMICA in Lisbon",
 
     booking: {
-      url: "https://puraceramicalisboa.simplybook.it/v2/#book/service/38",
+      url: "https://puraceramicalisboa.simplybook.it/v2/#book/service/47",
       service: "38",
     },
 
