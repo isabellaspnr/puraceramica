@@ -2429,3 +2429,48 @@ dates: [],
   hb.en.schedule = "Saturdays & selected Sundays · 15:00–17:30";
   hb.pt.schedule = "Sábados e domingos selecionados · 15:00–17:30";
 }
+
+// 4-Wochen-Kurs Januar 2027 (Stand SimplyBook, 23.12.2026)
+{
+  const kurs = Object.values(module.exports).find(w => w?.cohorts?.some(c => c.booking?.url?.includes("/service/44/")));
+  const vorlage = kurs.cohorts.find(c => c.booking.url.includes("/service/44/"));
+  const tage = ["2027-01-10", "2027-01-17", "2027-01-24", "2027-01-31"];
+
+  kurs.price = 225;
+  kurs.pricePerSession = 56.25;
+  kurs.cohorts = [{
+    ...vorlage,
+    id: "january-2027",
+    label: "January",
+    startDate: tage[0],
+    booking: {
+      ...vorlage.booking,
+      url: "https://puraceramicalisboa.simplybook.it/v2/#book-class/service/44/date/2027-01-10/time/11:00/",
+    },
+    sessions: tage.map((date, i) => ({ ...vorlage.sessions[i], date, start: "11:00", end: "13:00" })),
+  }];
+
+  kurs.en.schedule = "Sundays · 10, 17, 24 & 31 January · 11:00–13:00";
+  kurs.pt.schedule = "Domingos · 10, 17, 24 e 31 de janeiro · 11:00–13:00";
+}
+
+// 4-Wochen-Kurs: enthalten
+{
+  const kurs = Object.values(module.exports).find(w => w?.cohorts?.some(c => c.id === "january-2027"));
+  kurs.en.included = {
+    intro: "Everything you need for the four sessions is included in the price.",
+    items: [
+      { title: "Clay & tools", text: "All the clay and tools you need, plus your own pottery wheel in every session." },
+      { title: "Glaze & firing", text: "Transparent glaze and both firings, bisque and glaze." },
+      { title: "Up to 4 finished pieces", text: "How many you make depends on your pace. Additional pieces can be fired for a small fee, from €4 per piece." },
+    ],
+  };
+  kurs.pt.included = {
+    intro: "Tudo o que precisa para as quatro sessões está incluído no preço.",
+    items: [
+      { title: "Barro e ferramentas", text: "Todo o barro e as ferramentas necessárias, e uma roda só para si em cada sessão." },
+      { title: "Vidrado e cozeduras", text: "Vidrado transparente e as duas cozeduras, chacota e vidrado." },
+      { title: "Até 4 peças finalizadas", text: "O número de peças depende do seu ritmo. Peças adicionais podem ser cozidas por um pequeno valor, a partir de 4 € por peça." },
+    ],
+  };
+}
