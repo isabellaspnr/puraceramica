@@ -205,6 +205,7 @@ language:
   t.languageLabel ||
   null,
           sessionLabel: session.label || null,
+          soldOut: session.soldOut === true,
 
           cohortId: null,
           cohortLabel: null,
@@ -247,6 +248,7 @@ language:
   null,
 
             sessionLabel: session.label || null,
+          soldOut: session.soldOut === true,
 
             cohortId: cohort.id || null,
             cohortLabel: cohort.label || null,
@@ -474,6 +476,17 @@ eleventyConfig.addFilter("workshopMonthWeeks", function (month, lang = "en") {
   }
 
   return weeks;
+});
+
+// Nächster freier Termin, sobald ein kommender Termin ausgebucht ist
+eleventyConfig.addFilter("nextFreeSession", function (sessions) {
+  if (!Array.isArray(sessions)) return null;
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon" }).format(new Date());
+  const upcoming = sessions
+    .filter((s) => s.date && s.date >= today)
+    .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
+  if (!upcoming.some((s) => s.soldOut)) return null;
+  return upcoming.find((s) => !s.soldOut) || null;
 });
 
 eleventyConfig.addFilter("money", function (value) {

@@ -2345,3 +2345,38 @@ dates: [],
     "Domingos · 1 e 29 de novembro de 2026 · 10:00–13:00";
   nerikomi.pt.dateLabel = "1 e 29 de novembro";
 }
+
+// Wheel for Two: Termine Januar/Februar 2027 (Stand SimplyBook, 23.12.2026)
+{
+  const wheel = module.exports.wheelForTwo;
+  const termine = [
+    ["2027-01-07", "17:30", "19:30", true], // true = ausgebucht
+    ["2027-01-09", "11:00", "13:00"],
+    ["2027-01-09", "17:30", "19:30"],
+    ["2027-01-14", "17:30", "19:30"],
+    ["2027-01-16", "11:00", "13:00", true],
+    ["2027-01-16", "17:30", "19:30"],
+    ["2027-01-21", "17:30", "19:30"],
+    ["2027-01-23", "11:00", "13:00", true],
+    ["2027-01-23", "17:30", "19:30"],
+    ["2027-01-28", "17:30", "19:30"],
+    ["2027-01-30", "11:00", "13:00"],
+    ["2027-01-30", "17:30", "19:30"],
+    ["2027-02-04", "17:30", "19:30"],
+    ["2027-02-06", "11:00", "13:00"],
+    ["2027-02-06", "17:30", "19:30"],
+    ["2027-02-11", "17:30", "19:30"],
+    ["2027-02-13", "11:00", "13:00"],
+    ["2027-02-13", "17:30", "19:30"],
+  ];
+
+  wheel.dates = [
+    ...wheel.dates.filter(session => session.date < "2026-12-24"),
+    ...termine.map(([date, start, end, soldOut = false]) => ({
+      date, start, end, soldOut, instructor: "ebrahimElmoly", language: "English",
+    })),
+  ];
+
+  wheel.en.schedule = "Selected Thursdays 17:30–19:30 and Saturdays 11:00–13:00 & 17:30–19:30, see calendar.";
+  wheel.pt.schedule = "Quintas-feiras 17:30–19:30 e sábados 11:00–13:00 e 17:30–19:30, em datas selecionadas. Consulte o calendário.";
+}

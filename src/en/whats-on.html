@@ -22,7 +22,7 @@ permalink: /en/whats-on.html
 <link rel="alternate" hreflang="x-default" href="https://puraceramica.pt/en/whats-on.html">
 
   <link rel="stylesheet" href="/assets/css/styles.css?v=20261223">
-  <link rel="stylesheet" href="../assets/css/whats-on.css?v=20261223">
+  <link rel="stylesheet" href="../assets/css/whats-on.css?v=20261223-4">
   <link
     rel="preload"
     as="image"
@@ -178,6 +178,7 @@ permalink: /en/whats-on.html
                           <span class="calendar-event-title">
                             {{ event.shortTitle }}
                           </span>
+                          {% if event.soldOut %}<span class="event-sold-out">Sold out</span>{% endif %}
 
                           {% if event.cohortLabel %}
                             <span class="calendar-event-detail">
@@ -312,6 +313,7 @@ permalink: /en/whats-on.html
                     <a href="{{ event.url }}">
                       <h3>{{ event.shortTitle }}</h3>
                     </a>
+                    {% if event.soldOut %}<span class="event-sold-out">Sold out</span>{% endif %}
 
                     {% if event.cohortLabel %}
 

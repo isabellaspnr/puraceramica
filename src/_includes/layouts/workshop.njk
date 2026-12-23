@@ -121,7 +121,8 @@
         "offers": {
   "@type": "Offer",
   "price": "{{ workshop.price }}",
-  "priceCurrency": "{{ workshop.priceCurrency }}"{% if workshop.booking and workshop.booking.url %},
+  "priceCurrency": "{{ workshop.priceCurrency }}",
+  "availability": "https://schema.org/{% if session.soldOut %}SoldOut{% else %}InStock{% endif %}"{% if workshop.booking and workshop.booking.url %},
   "url": {{ workshop.booking.url | dump | safe }}{% endif %}
 },
 
@@ -153,7 +154,7 @@
   >
 
   <link rel="stylesheet" href="/assets/css/styles.css?v=20261223">
-  <link rel="stylesheet" href="/assets/css/workshop.css?v=20261223">
+  <link rel="stylesheet" href="/assets/css/workshop.css?v=20261223-3">
   <link
     rel="preload"
     as="image"
@@ -526,16 +527,16 @@
               <div class="dates-list">
 
                 {% for session in month.sessions %}
-                  <label class="date-block available"
+                  <label class="date-block {% if session.soldOut %}sold-out{% else %}available{% endif %}"
                     data-pc-expiry="{{ session.date }}T{{ session.end or '23:59' }}:00">
 
-                    <input
+                    {% if not session.soldOut %}<input
                       type="radio"
                       name="workshop-date"
                       value="{{ session.date }}"
                       data-time="{{ session.start }}"
                       data-end="{{ session.end }}"
-                    >
+                    >{% endif %}
 
                     <div class="date-content">
 
@@ -544,10 +545,11 @@
                         &nbsp;
                         {{ session.start }}–{{ session.end }}
                       </span>
+                      {% if session.soldOut %}<span class="sold-badge">{% if lang == "pt" %}Esgotado{% else %}Sold out{% endif %}</span>{% endif %}
 
                       {% set sessionInstructor = instructors[session.instructor] %}
 
-{% if sessionInstructor %}
+{% if sessionInstructor and not session.soldOut %}
   <span class="date-instructor">
     {% if lang == "pt" %}
       &nbsp;·&nbsp; com {{ sessionInstructor.name }}
@@ -573,6 +575,14 @@
 
         </div>
 
+
+        {% set nextFree = workshop.dates | nextFreeSession %}
+        {% if nextFree %}
+          <p class="next-free-date" data-pc-expiry="{{ nextFree.date }}T{{ nextFree.end or '23:59' }}:00">
+            {% if lang == "pt" %}Próxima data disponível:{% else %}Next available date:{% endif %}
+            <strong>{{ nextFree.date | workshopDate(lang) }}, {{ nextFree.start }}–{{ nextFree.end }}</strong>
+          </p>
+        {% endif %}
 
         <!-- NO UPCOMING DATES -->
         <div class="workshop-no-dates" hidden>
