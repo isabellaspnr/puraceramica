@@ -561,24 +561,6 @@
   <!-- ============================================ -->
   <!-- GALLERY / INSPIRACAO -->
   <!-- ============================================ -->
-  <url>
-    <loc>https://www.puraceramica.pt/pt/inspiracao.html</loc>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://www.puraceramica.pt/pt/inspiracao.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.puraceramica.pt/en/inspiration.html"/>
-    <lastmod>2025-11-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.puraceramica.pt/en/inspiration.html</loc>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://www.puraceramica.pt/pt/inspiracao.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.puraceramica.pt/en/inspiration.html"/>
-    <lastmod>2025-11-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
   <!-- ============================================ -->
   <!-- FAQ -->
   <!-- ============================================ -->

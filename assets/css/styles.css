@@ -2027,7 +2027,7 @@
       rgba(0, 0, 0, 0.34),
       rgba(0, 0, 0, 0.34)
     ),
-    url("/assets/img/pottery-painting-hero.jpg");
+    url("/assets/img/home/pottery-painting-hero.jpg");
 
   background-size: cover;
   background-position: center 52%;
@@ -2051,7 +2051,7 @@
 .hp-s2 {
   background:
     linear-gradient(rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.16)),
-    url("/assets/img/pottery-workshops-hero.jpg");
+    url("/assets/img/home/pottery-workshops-hero.jpg");
   background-repeat: no-repeat;
   background-size: 118%;
   background-position: center 25%;
@@ -2079,7 +2079,7 @@
       rgba(0, 0, 0, 0.28),
       rgba(0, 0, 0, 0.28)
     ),
-    url("/assets/img/members-hero.jpg");
+    url("/assets/img/home/members-hero.jpg");
 
   background-size: cover;
   background-position: center;
@@ -2122,7 +2122,7 @@
 .hp-way-body p { font-family: var(--sans); font-weight: 400; font-size: .98rem; color: rgba(255,255,255,.85); margin: .6rem 0 1.2rem; max-width: 34ch; }
 .hp-way-body .hp-arrow { color: #fff; border-color: #fff; align-self: flex-start; }
 .hp-way-painting {
-  background-image: url("/assets/img/pottery-painting-card.jpg");
+  background-image: url("/assets/img/home/pottery-painting-card.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -2136,12 +2136,12 @@
 }
 
 .hp-way-painting {
-  background-image: url("/assets/img/pottery-painting-card.jpg");
+  background-image: url("/assets/img/home/pottery-painting-card.jpg");
   background-position: center 18%;
 }
 
 .hp-way-workshops {
-  background-image: url("/assets/img/pottery-workshops-card.jpg");
+  background-image: url("/assets/img/home/pottery-workshops-card.jpg");
   background-position: center 14%;
 }
 
@@ -2160,26 +2160,26 @@
 }
 
 .hp-card-handbuilding {
-  background-image: url("/assets/img/courses/cards/handbuilding-card.jpg");
+  background-image: url("/assets/img/courses/handbuilding/handbuilding-card.jpg");
 }
 
 .hp-card-wheel-two {
-  background-image: url("/assets/img/courses/cards/wheel-for-two-card.jpg");
+  background-image: url("/assets/img/courses/wheel/wheel-for-two-card.jpg");
 }
 
 .hp-card-four-week {
-  background-image: url("/assets/img/courses/cards/four-week-wheel-card.jpg");
+  background-image: url("/assets/img/courses/wheel/four-week-wheel-card.jpg");
 }
 
 .hp-card-continuous {
-  background-image: url("/assets/img/courses/cards/continuous-handbuilding-card.jpg");
+  background-image: url("/assets/img/courses/handbuilding/continuous-handbuilding-card.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
 .hp-card-nerikomi {
-  background-image: url("/assets/img/nerikomi-workshop-lisbon.webp?v=20260920-2");
+  background-image: url("/assets/img/courses/nerikomi/nerikomi-workshop-lisbon.webp?v=20260920-2");
   background-position: center;
 }
 
@@ -2197,7 +2197,7 @@
 .hp-member-body .hp-btn { align-self: flex-start; }
 .hp-member-img { min-height: 480px; }
 .hp-member-photo {
-  background-image: url("/assets/img/studio/Ceramicshelf_with_desk copy.jpg");
+  background-image: url("/assets/img/studio/ceramic-shelf-desk.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -2333,7 +2333,7 @@
         rgba(0, 0, 0, 0.34),
         rgba(0, 0, 0, 0.34)
       ),
-      url("/assets/img/pottery-painting-hero-mobile.jpg");
+      url("/assets/img/home/pottery-painting-hero-mobile.jpg");
   }
 }
 
@@ -2346,7 +2346,7 @@
         rgba(0, 0, 0, 0.34),
         rgba(0, 0, 0, 0.34)
       ),
-      url("/assets/img/pottery-painting-hero-mobile.jpg");
+      url("/assets/img/home/pottery-painting-hero-mobile.jpg");
   }
 }
 
@@ -2358,41 +2358,41 @@
 .hp-s2 {
   background-image:
     linear-gradient(rgba(0,0,0,.16), rgba(0,0,0,.16)),
-    url("/assets/img/pottery-workshops-hero.jpg");
+    url("/assets/img/home/pottery-workshops-hero.jpg");
 }
 
 .hp-s3 {
   background-image:
     linear-gradient(rgba(0,0,0,.28), rgba(0,0,0,.28)),
-    url("/assets/img/members-hero.jpg");
+    url("/assets/img/home/members-hero.jpg");
 }
 
 .hp-way-painting {
-  background-image: url("/assets/img/pottery-painting-card.jpg");
+  background-image: url("/assets/img/home/pottery-painting-card.jpg");
 }
 
 .hp-way-workshops {
-  background-image: url("/assets/img/pottery-workshops-card.jpg");
+  background-image: url("/assets/img/home/pottery-workshops-card.jpg");
 }
 
 .hp-card-handbuilding {
-  background-image: url("/assets/img/courses/cards/handbuilding-card.jpg");
+  background-image: url("/assets/img/courses/handbuilding/handbuilding-card.jpg");
 }
 
 .hp-card-wheel-two {
-  background-image: url("/assets/img/courses/cards/wheel-for-two-card.jpg");
+  background-image: url("/assets/img/courses/wheel/wheel-for-two-card.jpg");
 }
 
 .hp-card-four-week {
-  background-image: url("/assets/img/courses/cards/four-week-wheel-card.jpg");
+  background-image: url("/assets/img/courses/wheel/four-week-wheel-card.jpg");
 }
 
 .hp-card-continuous {
-  background-image: url("/assets/img/courses/cards/continuous-handbuilding-card.jpg");
+  background-image: url("/assets/img/courses/handbuilding/continuous-handbuilding-card.jpg");
 }
 
 .hp-member-photo {
-  background-image: url("/assets/img/studio/Ceramicshelf_with_desk copy.jpg");
+  background-image: url("/assets/img/studio/ceramic-shelf-desk.jpg");
 }
 
 .hp-events-photo {
