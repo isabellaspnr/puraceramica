@@ -2399,3 +2399,33 @@ dates: [],
   hb.en.schedule = "Saturdays · 15:00–17:30";
   hb.pt.schedule = "Sábados · 15:00–17:30";
 }
+
+// Maasa: Sonntage Februar bis Juli 2027
+{
+  // Nur Termine bis zu diesem Tag erscheinen auf der Website.
+  // Hochsetzen, sobald SimplyBook weiter im Voraus buchbar ist.
+  const buchbarBis = "2027-04-20";
+
+  const w = module.exports;
+  const hb = Object.values(w).find(x => x?.booking?.url?.endsWith("/service/6"));
+  const maasa = w.kintsugi.dates.at(-1);
+  const termine = (tage, start, end) => tage.split(" ")
+    .map(tag => `2027-${tag}`)
+    .filter(date => date <= buchbarBis)
+    .map(date => ({ date, start, end, instructor: maasa.instructor, language: maasa.language ?? "English", soldOut: false }));
+  const bisher = x => x.dates.filter(session => session.date < "2027-01-01");
+
+  w.nerikomiWorkshop.dates = [...bisher(w.nerikomiWorkshop),
+    ...termine("02-07 03-07 04-04 05-02 06-06 07-04", "10:00", "13:00")];
+  w.kintsugi.dates = [...bisher(w.kintsugi),
+    ...termine("02-14 03-28 04-25 05-23 06-27 07-25", "10:30", "13:00")];
+  hb.dates = [...hb.dates,
+    ...termine("02-07 02-14 02-21 02-28 03-07 03-21 03-28 04-04 04-25 05-02 05-09 05-23 05-30 06-06 06-20 06-27 07-04 07-18 07-25", "15:00", "17:30")];
+
+  w.nerikomiWorkshop.en.schedule = "Selected Sundays · 10:00–13:00";
+  w.nerikomiWorkshop.pt.schedule = "Domingos selecionados · 10:00–13:00";
+  w.nerikomiWorkshop.en.dateLabel = "From 7 February";
+  w.nerikomiWorkshop.pt.dateLabel = "A partir de 7 de fevereiro";
+  hb.en.schedule = "Saturdays & selected Sundays · 15:00–17:30";
+  hb.pt.schedule = "Sábados e domingos selecionados · 15:00–17:30";
+}
