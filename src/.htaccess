@@ -13,6 +13,14 @@ RewriteRule ^en/news-wine-clay\.html$ /en/news.html [R=301,L]
 RewriteRule ^pt/wine-and-clay\.html$ /pt/workshops.html [R=301,L]
 RewriteRule ^pt/novidades-wine-clay\.html$ /pt/novidades.html [R=301,L]
 
+# Continuous Handbuilding pausiert (Dez 2026)
+RewriteRule ^en/continuous-handbuilding(\.html)?$ /en/handbuilding-workshop.html [R=302,L]
+RewriteRule ^pt/aulas-continuas-modelagem-manual(\.html)?$ /pt/workshop-modelagem-manual.html [R=302,L]
+
+# Alte Kursseiten archiviert (Dez 2026)
+RewriteRule ^en/(4-week-handbuilding-course|pottery-wheel-for-one)(\.html)?$ /en/workshops.html [R=302,L]
+RewriteRule ^pt/(curso-modelagem-manual-4-semanas|roda-oleiro-para-um)(\.html)?$ /pt/workshops.html [R=302,L]
+
 # HTML vor erneuter Verwendung auf Aktualität prüfen
 <IfModule mod_headers.c>
   <FilesMatch "\.html$">

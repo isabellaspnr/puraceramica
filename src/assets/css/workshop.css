@@ -865,7 +865,7 @@
   height: 100px;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--bild-radius);
 }
 
 .wd-week-img img {
@@ -2140,7 +2140,6 @@
 }
 
 /* ── Abgerundete Bilder: Wert hier ändern, gilt für alle ── */
-:root { --bild-radius: 10px; }
 .wg-item,
 .workshop-main-image,
 .workshop-technique-image,

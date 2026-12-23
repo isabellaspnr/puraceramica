@@ -2519,3 +2519,7 @@ dates: [],
     if (bilder.length) w.gallery = bilder.map(f => ({ src: "/assets/img/gallery/" + name + "/" + f }));
   }
 }
+
+// Continuous Handbuilding ist pausiert (Dez 2026). Zum Reaktivieren diese Zeile löschen
+// und die Seiten aus _archiv/continuous-handbuilding-2026-12 zurückholen.
+delete module.exports.continuousHandbuilding;

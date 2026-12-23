@@ -76,7 +76,7 @@
 </noscript>
 
   <!-- STYLESHEET -->
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261223">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261223-r1">
 
 
   <!-- SCHEMA.ORG STRUCTURED DATA -->
@@ -299,7 +299,7 @@
 
   <div class="hp-card-meta">
     €{{ workshops.nerikomiWorkshop.price }}
-    <span>· 3h · 4 October</span>
+    <span>· 3h · {{ workshops.nerikomiWorkshop.en.dateLabel }}</span>
   </div>
 </a>
 
@@ -321,12 +321,12 @@
       </div>
     </a>
 
-    <a href="{{ workshops.continuousHandbuilding.en.url }}" class="hp-card">
-  <div class="hp-card-img hp-card-continuous" aria-hidden="true" data-bg="/assets/img/courses/handbuilding/continuous-handbuilding-card.jpg"></div>
+    <a href="{{ workshops.handbuilding.en.url }}" class="hp-card">
+  <div class="hp-card-img hp-card-handbuilding" aria-hidden="true" data-bg="/assets/img/courses/handbuilding/handbuilding-card.jpg"></div>
   <span class="hp-card-cat">Handbuilding</span>
-  <h3>{{ workshops.continuousHandbuilding.en.title }}</h3>
+  <h3>{{ workshops.handbuilding.en.title }}</h3>
   <div class="hp-card-meta">
-    €{{ workshops.continuousHandbuilding.price }} <span>· 2h</span>
+    €{{ workshops.handbuilding.price }} <span>· 2h30</span>
   </div>
 </a>
 
