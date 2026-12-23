@@ -2380,3 +2380,22 @@ dates: [],
   wheel.en.schedule = "Selected Thursdays 17:30–19:30 and Saturdays 11:00–13:00 & 17:30–19:30, see calendar.";
   wheel.pt.schedule = "Quintas-feiras 17:30–19:30 e sábados 11:00–13:00 e 17:30–19:30, em datas selecionadas. Consulte o calendário.";
 }
+
+// Handbuilding: Samstage 2027 (Stand SimplyBook, 23.12.2026)
+{
+  const hb = Object.values(module.exports).find(w => w?.booking?.url?.endsWith("/service/6"));
+  const vorlage = hb.dates.at(-1);
+  const samstage = ["2027-01-09", "2027-01-16", "2027-01-23", "2027-01-30", "2027-02-06", "2027-02-13"];
+  // Ausgebucht? Datum hier eintragen, z. B. ["2027-01-09"]
+  const ausgebucht = [];
+
+  hb.dates = [
+    ...hb.dates.filter(session => session.date < "2027-01-01"),
+    ...samstage.map(date => ({
+      ...vorlage, date, start: "15:00", end: "17:30", soldOut: ausgebucht.includes(date),
+    })),
+  ];
+
+  hb.en.schedule = "Saturdays · 15:00–17:30";
+  hb.pt.schedule = "Sábados · 15:00–17:30";
+}
