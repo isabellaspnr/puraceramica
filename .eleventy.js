@@ -72,6 +72,19 @@ const sorted = [...sessions]
 
   eleventyConfig.addPassthroughCopy("src/robots.txt");
 
+  // Live-Termine aus SimplyBook
+  eleventyConfig.addPassthroughCopy("src/api/termine.php");
+  const serviceId = (url) => (String(url || "").match(/service\/(\d+)/) || [])[1] || "";
+  eleventyConfig.addFilter("serviceId", serviceId);
+  eleventyConfig.addFilter("terminPlan", function (allWorkshops) {
+    const heute = new Date().toISOString().slice(0, 10), plan = [];
+    for (const w of Object.values(allWorkshops || {})) {
+      for (const s of w?.dates || []) plan.push({ service: serviceId(w.booking?.url), date: s.date, start: s.start });
+      for (const c of w?.cohorts || []) plan.push({ service: serviceId(c.booking?.url), date: c.startDate, start: c.sessions[0].start });
+    }
+    return plan.filter((p) => p.service && p.date >= heute);
+  });
+
   eleventyConfig.addPassthroughCopy("src/sitemap.xml");
 
   eleventyConfig.addFilter("workshopInstructors", function (sessions, instructorData) {
@@ -206,6 +219,7 @@ language:
   null,
           sessionLabel: session.label || null,
           soldOut: session.soldOut === true,
+          serviceId: serviceId(workshop.booking?.url),
 
           cohortId: null,
           cohortLabel: null,
@@ -249,6 +263,7 @@ language:
 
             sessionLabel: session.label || null,
           soldOut: session.soldOut === true,
+          serviceId: serviceId(cohort.booking?.url),
 
             cohortId: cohort.id || null,
             cohortLabel: cohort.label || null,

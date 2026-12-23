@@ -168,7 +168,7 @@ permalink: /en/whats-on.html
 
                        <a
   href="{{ event.url }}"
-  class="calendar-event calendar-event--{{ event.calendarCategory }}" data-pc-calendar-end="{{ event.date }}T{{ event.end or '23:59' }}:00"
+  class="calendar-event calendar-event--{{ event.calendarCategory }}" data-termin="{{ event.serviceId }}|{{ event.date }}|{{ event.start }}" data-pc-calendar-end="{{ event.date }}T{{ event.end or '23:59' }}:00"
 >
 
                           <span class="calendar-event-time">
@@ -291,7 +291,7 @@ permalink: /en/whats-on.html
               {% for event in week.events %}
 
                 <article
-                  class="upcoming-event upcoming-event--{{ event.calendarCategory }}" data-pc-calendar-end="{{ event.date }}T{{ event.end or '23:59' }}:00"
+                  class="upcoming-event upcoming-event--{{ event.calendarCategory }}" data-termin="{{ event.serviceId }}|{{ event.date }}|{{ event.start }}" data-pc-calendar-end="{{ event.date }}T{{ event.end or '23:59' }}:00"
                   data-date="{{ event.date }}"
                 >
 
@@ -368,6 +368,7 @@ permalink: /en/whats-on.html
 
 
   <script src="/assets/js/main.js?v=20261223"></script>
+  <script src="/assets/js/termine.js?v=20261223" defer></script>
 
   <script>
   document.addEventListener("DOMContentLoaded", () => {

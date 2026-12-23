@@ -477,7 +477,7 @@
 
 
           <a
-            href="{{ cohort.booking.url }}"
+            href="{{ cohort.booking.url }}" data-termin="{{ cohort.booking.url | serviceId }}|{{ cohort.startDate }}|{{ cohort.sessions[0].start }}"
             class="workshop-book-btn"
             target="_blank"
             rel="noopener noreferrer"
@@ -542,7 +542,7 @@
               <div class="dates-list">
 
                 {% for session in month.sessions %}
-                  <label class="date-block {% if session.soldOut %}sold-out{% else %}available{% endif %}"
+                  <label class="date-block {% if session.soldOut %}sold-out{% else %}available{% endif %}" data-termin="{{ workshop.booking.url | serviceId }}|{{ session.date }}|{{ session.start }}" data-end="{{ session.end }}"
                     data-pc-expiry="{{ session.date }}T{{ session.end or '23:59' }}:00">
 
                     {% if not session.soldOut %}<input
@@ -1114,6 +1114,7 @@
   {% endif %}
 
   <script src="/assets/js/main.js?v=20261223"></script>
+  <script src="/assets/js/termine.js?v=20261223" defer></script>
 
 
 <!-- PURACERAMICA automatic event status -->
