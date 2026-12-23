@@ -717,7 +717,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (bookingButton) {
       bookingButton.removeAttribute('href');
       bookingButton.setAttribute('aria-disabled', 'true');
-      bookingButton.textContent = 'New dates coming soon';
+      bookingButton.textContent = document.documentElement.lang.startsWith('pt') ? 'Novas datas em breve' : 'New dates coming soon';
     }
 
     // Booking-Hinweis ausblenden
