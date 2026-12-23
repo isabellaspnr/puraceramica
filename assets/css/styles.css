@@ -2443,3 +2443,15 @@
   }
 
 }
+
+
+/* ── Abgerundete Bilder: Wert hier ändern, gilt für die ganze Website ── */
+:root { --bild-radius: 12px; }
+.experience-image,
+.exp-card-image,
+.product-image,
+.category-card,
+.news-card-image,
+.news-detail-hero,
+.wt-technique-image,
+.wv-card-image { border-radius: var(--bild-radius); overflow: hidden; }
