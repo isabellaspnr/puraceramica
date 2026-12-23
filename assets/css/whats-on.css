@@ -442,3 +442,15 @@
 .mobile-month-heading {
   margin-bottom: 16px;
 }
+
+/* Ausgebuchte Termine */
+.event-sold-out { display: block; color: #8b1e1e; margin-top: 0.25rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+.pc-event-past .event-sold-out { display: none; }
+
+/* Ausgebuchte Kästen heller */
+.calendar-event:has(.event-sold-out) {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.65));
+  border-color: rgba(0, 0, 0, 0.1);
+}
+.calendar-event:has(.event-sold-out) .calendar-event-title,
+.upcoming-event:has(.event-sold-out) h3 { color: #666; }

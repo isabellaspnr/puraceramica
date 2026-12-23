@@ -2101,3 +2101,10 @@
     padding-top: 26px;
   }
 }
+
+/* Ausgebuchte Termine */
+.date-block.sold-out { opacity: 1; color: #707070; }
+.date-block.sold-out .date-text { color: #666; text-decoration: none; }
+.date-block.sold-out .sold-badge { color: #8b1e1e; margin: 0 0 0 0.75rem; font-weight: 600; }
+.next-free-date { margin: 0 0 1.5rem; font-size: 0.95rem; color: #333; }
+.next-free-date strong { font-weight: 600; }
