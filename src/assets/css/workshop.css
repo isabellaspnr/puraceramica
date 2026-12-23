@@ -2138,3 +2138,17 @@
   .wg-nav button { width: 44px; height: 44px; border: 0; background: none; font-size: 1.6rem; line-height: 1; color: #1a1a1a; cursor: pointer; }
   .wg-nav button:disabled { opacity: 0.25; cursor: default; }
 }
+
+/* ── Abgerundete Bilder: Wert hier ändern, gilt für alle ── */
+:root { --bild-radius: 10px; }
+.wg-item,
+.workshop-main-image,
+.workshop-technique-image,
+.workshop-related-image { border-radius: var(--bild-radius); overflow: hidden; }
+
+/* Karten als Ganzes abrunden, Bild schließt bündig ab */
+.workshop-related-card { border-radius: var(--bild-radius); overflow: hidden; }
+.workshop-related-card .workshop-related-image { border-radius: 0; }
+
+/* Ausgewählter Termin: Name und Sprache lesbar */
+.date-block:has(input[type="radio"]:checked) .date-instructor { color: #d0d0d0; }
