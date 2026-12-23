@@ -74,7 +74,7 @@ module.exports = {
     ageMinimum: 14,
     capacity: 10,
 
-    image: "/assets/img/courses/handbuilding.jpg",
+    image: "/assets/img/courses/handbuilding/handbuilding.jpg",
 
     enImageAlt: "Handbuilding pottery workshop at PURACERÂMICA Lisbon",
     ptImageAlt: "Workshop de modelagem manual na PURACERÂMICA em Lisboa",
@@ -147,19 +147,19 @@ module.exports = {
           {
             title: "Pinching",
             text: "Shape clay directly with your hands to create cups, bowls and organic forms.",
-            image: "/assets/img/courses/pinch.jpg",
+            image: "/assets/img/courses/handbuilding/pinch.jpg",
             imageAlt: "Pinching technique used in handbuilding pottery",
           },
           {
             title: "Coiling",
             text: "Build forms gradually by stacking and joining coils of clay. A versatile technique for both functional and sculptural pieces.",
-            image: "/assets/img/courses/coil.jpg",
+            image: "/assets/img/courses/handbuilding/coil.jpg",
             imageAlt: "Coiling technique used in handbuilding pottery",
           },
           {
             title: "Slab building",
             text: "Work with rolled sheets of clay that can be cut, folded and joined to create structured forms.",
-            image: "/assets/img/courses/slab.jpg",
+            image: "/assets/img/courses/handbuilding/slab.jpg",
             imageAlt: "Slab building technique used in handbuilding pottery",
           },
           {
@@ -285,21 +285,21 @@ module.exports = {
           {
             title: "Beliscado",
             text: "Modele o barro diretamente com as mãos para criar chávenas, taças e formas orgânicas.",
-            image: "/assets/img/courses/pinch.jpg",
+            image: "/assets/img/courses/handbuilding/pinch.jpg",
             imageAlt:
               "Técnica de beliscado utilizada na modelagem manual de cerâmica",
           },
           {
             title: "Rolinhos",
             text: "Construa formas gradualmente através da sobreposição e união de rolos de barro. É uma técnica versátil para peças funcionais e escultóricas.",
-            image: "/assets/img/courses/coil.jpg",
+            image: "/assets/img/courses/handbuilding/coil.jpg",
             imageAlt:
               "Técnica de rolinhos utilizada na modelagem manual de cerâmica",
           },
           {
             title: "Placas",
             text: "Trabalhe com placas de barro que podem ser cortadas, dobradas e unidas para criar formas mais estruturadas.",
-            image: "/assets/img/courses/slab.jpg",
+            image: "/assets/img/courses/handbuilding/slab.jpg",
             imageAlt:
               "Técnica de placas utilizada na modelagem manual de cerâmica",
           },
@@ -531,7 +531,7 @@ module.exports = {
     priceCurrency: "EUR",
     priceStatus: "confirmed",
 
-    image: "/assets/img/courses/kintsugi/Kintsugi_Workshop.jpg",
+    image: "/assets/img/courses/kintsugi/kintsugi-workshop.jpg",
     enImageAlt: "Modern Kintsugi workshop at PURACERÂMICA in Lisbon",
 
     booking: {
@@ -759,7 +759,7 @@ module.exports = {
       fixed: true,
     },
 
-    image: "/assets/img/courses/cards/wheel-for-two-card.jpg",
+    image: "/assets/img/courses/wheel/wheel-for-two-card.jpg",
     enImageAlt: "Two people working side by side at pottery wheels at PURACERÂMICA in Lisbon",
     ptImageAlt: "Duas pessoas a trabalhar lado a lado em rodas de oleiro na PURACERÂMICA em Lisboa",
 
@@ -805,19 +805,19 @@ module.exports = {
           {
             title: "Centering",
             text: "Learn how to center a lump of clay on the spinning wheel — the foundation of successful wheel throwing.",
-            image: "/assets/img/courses/center.jpg",
+            image: "/assets/img/courses/wheel/center.jpg",
             imageAlt: "Centering clay on the pottery wheel",
           },
           {
             title: "Opening & pulling",
             text: "Once the clay is centered, you'll open it and pull up the walls to create the basic cylinder used for many wheel-thrown forms.",
-            image: "/assets/img/courses/pull.jpg",
+            image: "/assets/img/courses/wheel/pull.jpg",
             imageAlt: "Opening and pulling clay walls on the pottery wheel",
           },
           {
             title: "Shaping",
             text: "Guide and shape the walls of the clay to create a bowl, cup, small vase or another simple form.",
-            image: "/assets/img/courses/shape.jpg",
+            image: "/assets/img/courses/wheel/shape.jpg",
             imageAlt: "Shaping a ceramic vessel on the pottery wheel",
           },
         ],
@@ -912,20 +912,20 @@ module.exports = {
           {
             title: "Centragem",
             text: "Aprenda a centrar o barro na roda em movimento, a base fundamental para trabalhar corretamente na roda de oleiro.",
-            image: "/assets/img/courses/center.jpg",
+            image: "/assets/img/courses/wheel/center.jpg",
             imageAlt: "Centragem do barro numa roda de oleiro",
           },
           {
             title: "Abertura e levantamento",
             text: "Depois de centrar o barro, aprenderá a abrir a peça e a levantar as paredes para criar o cilindro básico utilizado em muitas formas feitas à roda.",
-            image: "/assets/img/courses/pull.jpg",
+            image: "/assets/img/courses/wheel/pull.jpg",
             imageAlt:
               "Abertura e levantamento das paredes de barro na roda de oleiro",
           },
           {
             title: "Modelação da forma",
             text: "Controle e modele as paredes do barro para criar uma taça, chávena, pequeno vaso ou outra forma simples.",
-            image: "/assets/img/courses/shape.jpg",
+            image: "/assets/img/courses/wheel/shape.jpg",
             imageAlt: "Modelação de uma peça de cerâmica na roda de oleiro",
           },
         ],
@@ -1069,7 +1069,7 @@ module.exports = {
       fixed: false,
     },
 
-        image: "/assets/img/courses/cards/intermediate-wheel-card.jpg",
+        image: "/assets/img/courses/wheel/intermediate-wheel-card.jpg",
     enImageAlt: "Intermediate pottery wheel workshop at PURACERÂMICA in Lisbon",
     ptImageAlt: "Workshop intermédio de roda de oleiro na PURACERÂMICA em Lisboa",
 
@@ -1244,7 +1244,7 @@ module.exports = {
       fixed: false,
     },
 
-    image: "/assets/img/courses/four-week-wheel-detail.jpg",
+    image: "/assets/img/courses/wheel/four-week-wheel-detail.jpg",
     enImageAlt: "4-week pottery wheel course at PURACERÂMICA in Lisbon",
     ptImageAlt: "Curso de roda de oleiro de 4 semanas na PURACERÂMICA em Lisboa",
 
@@ -1451,7 +1451,7 @@ module.exports = {
 
     ageMinimum: 18,
 
-    image: "/assets/img/courses/wine-clay.jpg",
+    image: "/assets/img/courses/wine-clay/wine-clay.jpg",
     enImageAlt: "Wine and Clay handbuilding evening at PURACERÂMICA in Lisbon",
 
     booking: {
@@ -1657,7 +1657,7 @@ dates: [],
 
     capacity: 10,
 
-    image: "/assets/img/courses/continuous-handbuilding.jpg",
+    image: "/assets/img/courses/handbuilding/continuous-handbuilding.jpg",
     enImageAlt: "Handbuilding pottery class at PURACERÂMICA in Lisbon",
 
     booking: {
@@ -1856,7 +1856,7 @@ dates: [],
     capacity: 8,
     minParticipants: 2,
 
-    image: "/assets/img/nerikomi-workshop-lisbon.webp?v=20260920-2",
+    image: "/assets/img/courses/nerikomi/nerikomi-workshop-lisbon.webp?v=20260920-2",
     enImageAlt:
       "Handmade ceramic plates created with the Japanese Nerikomi technique",
 
@@ -2067,7 +2067,7 @@ dates: [],
     priceCurrency: "EUR",
     priceStatus: "confirmed",
 
-    image: "/assets/img/courses/clay-social-club-detail.jpg",
+    image: "/assets/img/courses/clay-social-club/clay-social-club-detail.jpg",
     enImageAlt: "Clay Social Club handbuilding session at PURACERÂMICA in Lisbon",
     ptImageAlt: "Sessão de modelagem manual Clay Social Club na PURACERÂMICA em Lisboa",
 
