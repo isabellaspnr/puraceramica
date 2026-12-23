@@ -2474,3 +2474,33 @@ dates: [],
     ],
   };
 }
+
+// Verlängerung bis April 2027 (Stand SimplyBook, 23.12.2026)
+{
+  // Studio geschlossen? Tage hier eintragen, z. B. ["2027-03-27", "2027-03-28"].
+  // Sie verschwinden dann bei allen Workshops. In SimplyBook zusätzlich sperren!
+  const geschlossen = [];
+
+  const w = module.exports;
+  const hb = Object.values(w).find(x => x?.booking?.url?.endsWith("/service/6"));
+  const samstag = hb.dates.find(s => s.date === "2027-02-13");
+  const zeitraum = { startDate: "2027-02-14", endDate: "2027-04-20" };
+
+  w.wheelForTwo.dates = [...w.wheelForTwo.dates, ...buildRecurringSessions({
+    ...zeitraum, instructor: "ebrahimElmoly", language: "English",
+    schedule: [
+      { weekday: 4, start: "17:30", end: "19:30" },
+      { weekday: 6, start: "11:00", end: "13:00" },
+      { weekday: 6, start: "17:30", end: "19:30" },
+    ],
+  })];
+
+  hb.dates = [...hb.dates, ...buildRecurringSessions({
+    ...zeitraum, instructor: samstag.instructor, language: samstag.language,
+    schedule: [{ weekday: 6, start: "15:00", end: "17:30" }],
+  })];
+
+  for (const x of Object.values(w)) {
+    if (Array.isArray(x?.dates)) x.dates = x.dates.filter(s => !geschlossen.includes(s.date));
+  }
+}
