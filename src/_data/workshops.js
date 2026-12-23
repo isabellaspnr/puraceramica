@@ -2523,3 +2523,19 @@ dates: [],
 // Continuous Handbuilding ist pausiert (Dez 2026). Zum Reaktivieren diese Zeile löschen
 // und die Seiten aus _archiv/continuous-handbuilding-2026-12 zurückholen.
 delete module.exports.continuousHandbuilding;
+
+// Intermediate Wheel: Sonntage mit Paulo (Januar 2027)
+{
+  const iw = module.exports.intermediateWheel;
+  iw.dates = [
+    ...iw.dates.filter(session => session.date < "2027-01-01"),
+    ...["2027-01-17", "2027-01-31"].map(date => ({
+      date, start: "14:00", end: "16:00", instructor: "pauloRosica", language: "Portuguese", soldOut: false,
+    })),
+  ];
+  iw.en.schedule = "Selected Sundays · 14:00–16:00";
+  iw.pt.schedule = "Domingos selecionados · 14:00–16:00";
+}
+
+// Wine & Clay ist archiviert: nicht mehr als Empfehlung anzeigen
+delete module.exports.wineAndClay;
