@@ -154,7 +154,7 @@
   >
 
   <link rel="stylesheet" href="/assets/css/styles.css?v=20261223">
-  <link rel="stylesheet" href="/assets/css/workshop.css?v=20261223-3">
+  <link rel="stylesheet" href="/assets/css/workshop.css?v=20261223-g1">
   <link
     rel="preload"
     as="image"
@@ -179,7 +179,22 @@
   <div class="workshop-detail-grid">
 
    <!-- IMAGE -->
-{% if workshop.image %}
+{% if workshop.gallery and workshop.gallery.length %}
+  <div class="workshop-gallery" data-gallery>
+    <div class="wg-track" tabindex="0" role="group" aria-label="{% if lang == 'pt' %}Fotografias{% else %}Photos{% endif %}">
+      {% for bild in workshop.gallery %}
+        <figure class="wg-item">
+          <img src="{{ bild.src }}" alt="{{ bild[lang] or t.title }}" loading="{% if loop.first %}eager{% else %}lazy{% endif %}" decoding="async">
+        </figure>
+      {% endfor %}
+    </div>
+    <div class="wg-nav">
+      <button type="button" data-wg="-1" aria-label="{% if lang == 'pt' %}Fotografia anterior{% else %}Previous photo{% endif %}">‹</button>
+      <span><span data-wg-now>1</span>/{{ workshop.gallery.length }}</span>
+      <button type="button" data-wg="1" aria-label="{% if lang == 'pt' %}Fotografia seguinte{% else %}Next photo{% endif %}">›</button>
+    </div>
+  </div>
+{% elif workshop.image %}
   <div class="workshop-images">
     <div class="workshop-main-image">
       <img
@@ -1228,6 +1243,49 @@
   window.addEventListener("pageshow", update);
 })();
 </script>
+
+{% if workshop.gallery and workshop.gallery.length %}
+<script>
+(() => {
+  const gallery = document.querySelector("[data-gallery]");
+  const track = gallery.querySelector(".wg-track");
+  const items = [...track.children];
+  const now = gallery.querySelector("[data-wg-now]");
+  const buttons = [...gallery.querySelectorAll("[data-wg]")];
+  let current = 0;
+
+  // Handy: Zähler und Pfeile
+  function count() {
+    const end = track.scrollWidth - track.clientWidth;
+    const step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 1;
+    current = end > 0 && track.scrollLeft >= end - 4
+      ? items.length - 1
+      : Math.min(items.length - 1, Math.round(track.scrollLeft / (step || 1)));
+    now.textContent = current + 1;
+    buttons[0].disabled = current === 0;
+    buttons[1].disabled = current === items.length - 1;
+  }
+  track.addEventListener("scroll", count, { passive: true });
+  buttons.forEach(button => button.addEventListener("click", () => {
+    const next = items[Math.max(0, Math.min(items.length - 1, current + Number(button.dataset.wg)))];
+    track.scrollTo({ left: next.offsetLeft - items[0].offsetLeft, behavior: "smooth" });
+  }));
+
+  // Desktop: Die kürzere Spalte bleibt beim Scrollen stehen
+  const columns = [gallery, document.querySelector(".workshop-info-panel")];
+  function stick() {
+    columns.forEach(column => {
+      column.style.top = Math.min(120, window.innerHeight - column.offsetHeight - 24) + "px";
+    });
+  }
+  const observer = new ResizeObserver(() => { stick(); count(); });
+  columns.forEach(column => observer.observe(column));
+  window.addEventListener("resize", () => { stick(); count(); });
+  stick();
+  count();
+})();
+</script>
+{% endif %}
 
 </body>
 </html>

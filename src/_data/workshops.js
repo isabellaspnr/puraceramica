@@ -2504,3 +2504,18 @@ dates: [],
     if (Array.isArray(x?.dates)) x.dates = x.dates.filter(s => !geschlossen.includes(s.date));
   }
 }
+
+// Bildergalerie: automatisch aus src/assets/img/gallery/<workshop>/
+{
+  const fs = require("fs");
+  const path = require("path");
+  for (const w of Object.values(module.exports)) {
+    if (!w?.en?.url) continue;
+    const name = path.basename(w.en.url, ".html");
+    const ordner = path.join(__dirname, "../assets/img/gallery", name);
+    const bilder = fs.existsSync(ordner)
+      ? fs.readdirSync(ordner).filter(f => /\.(jpe?g|png|webp)$/i.test(f)).sort()
+      : [];
+    if (bilder.length) w.gallery = bilder.map(f => ({ src: "/assets/img/gallery/" + name + "/" + f }));
+  }
+}

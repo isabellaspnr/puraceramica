@@ -2108,3 +2108,33 @@
 .date-block.sold-out .sold-badge { color: #8b1e1e; margin: 0 0 0 0.75rem; font-weight: 600; }
 .next-free-date { margin: 0 0 1.5rem; font-size: 0.95rem; color: #333; }
 .next-free-date strong { font-weight: 600; }
+
+
+/* ── Bildergalerie: Desktop Raster, Handy zum Swipen ── */
+.workshop-detail-grid:has(.workshop-gallery) { align-items: start; }
+.workshop-gallery { min-width: 0; }
+.wg-item { margin: 0; overflow: hidden; background: #f3f1ec; }
+.wg-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wg-nav { display: none; }
+
+@media (min-width: 901px) {
+  .workshop-gallery,
+  .workshop-detail-grid:has(.workshop-gallery) .workshop-info-panel { position: sticky; top: 120px; }
+  .wg-track { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .wg-item { aspect-ratio: 4 / 5; }
+  .wg-item:first-child { grid-column: 1 / -1; aspect-ratio: 1 / 1; }
+  .wg-item:last-child:nth-child(even) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+}
+
+@media (max-width: 900px) {
+  .wg-track {
+    display: flex; gap: 0.75rem; overflow-x: auto;
+    scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .wg-track::-webkit-scrollbar { display: none; }
+  .wg-item { flex: 0 0 86%; aspect-ratio: 4 / 5; max-height: 70vh; scroll-snap-align: start; }
+  .wg-item:only-child { flex-basis: 100%; }
+  .wg-nav { display: flex; justify-content: center; align-items: center; gap: 1.25rem; margin-top: 0.5rem; font-size: 0.9rem; color: #555; }
+  .wg-nav button { width: 44px; height: 44px; border: 0; background: none; font-size: 1.6rem; line-height: 1; color: #1a1a1a; cursor: pointer; }
+  .wg-nav button:disabled { opacity: 0.25; cursor: default; }
+}
