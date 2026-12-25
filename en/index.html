@@ -77,6 +77,7 @@
 
   <!-- STYLESHEET -->
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261223-r1">
+<link rel="stylesheet" href="/assets/css/home.css?v=20261225">
 
 
   <!-- SCHEMA.ORG STRUCTURED DATA -->
@@ -218,7 +219,7 @@
 
 </head>
 
-<body>
+<body class="startseite">
 
 <!-- ══ HEADER (EN) – geteilter Baustein ══ -->
 <header class="main-header">
@@ -309,32 +310,38 @@
 
 <!-- ══ 01 HERO ══ -->
 <section class="hp-hero" id="hpHero" aria-label="Hero">
+<script>(() => { const h = document.getElementById("hpHero"); h.style.setProperty("--oben", h.offsetTop + "px"); })();</script>
   <div class="hp-slide hp-s1 on">
     <h1 class="hp-hero-title">Paint your own pottery in Lisbon.</h1>
     <p class="hp-hero-sub">No experience needed. Pick a piece, choose your colours and make it yours.</p>
     <a href="https://puraceramicalisboa.simplybook.it/v2/#book" class="hp-btn hp-btn-light" target="_blank" rel="noopener">Book a session</a>
   </div>
-  <div class="hp-slide hp-s2" data-bg="/assets/img/home/pottery-workshops-hero.jpg">
-    <h1 class="hp-hero-title">Make pottery from scratch.</h1>
+  <div class="hp-slide hp-s2">
+    <h2 class="hp-hero-title">Make pottery from scratch.</h2>
     <p class="hp-hero-sub">Learn wheel throwing or handbuilding in our Lisbon studio.</p>
     <a href="/en/workshops.html" class="hp-btn hp-btn-light">Explore workshops</a>
   </div>
-  <div class="hp-slide hp-s3" data-bg="/assets/img/home/members-hero.jpg">
-    <h1 class="hp-hero-title">Make the studio your own.</h1>
+  <div class="hp-slide hp-s3">
+<h2 class="hp-hero-title">Celebrate around the table.</h2>
+<p class="hp-hero-sub">Birthdays, hen parties, kids' parties and team days.</p>
+<a href="/en/teambuilding.html" class="hp-btn hp-btn-light">Request an event</a>
+</div>
+<div class="hp-slide hp-s4">
+    <h2 class="hp-hero-title">Make the studio your own.</h2>
     <p class="hp-hero-sub">A space to work independently, meet other makers and keep creating.</p>
     <a href="/en/membership.html" class="hp-btn hp-btn-light">Join the waitlist</a>
   </div>
 
-  <div class="hp-hero-tabs">
-    <button class="hp-hero-tab active" data-i="0"><span>Paint</span></button>
-    <button class="hp-hero-tab" data-i="1"><span>Create</span></button>
-    <button class="hp-hero-tab" data-i="2"><span>Members</span></button>
-  </div>
+  <div class="hp-hero-tabs" role="group" aria-label="Choose image">
+<button type="button" class="hp-hero-tab active"><span>Paint</span></button>
+<button type="button" class="hp-hero-tab"><span>Workshops</span></button>
+<button type="button" class="hp-hero-tab"><span>Groups</span></button>
+<button type="button" class="hp-hero-tab"><span>Open Studio</span></button>
+</div>
 </section>
 
 <!-- ══ 02 INTRO ══ -->
 <section class="hp-intro">
-  <span class="hp-eyebrow">Welcome to our studio</span>
   <h2 class="hp-intro-title">A pottery studio for everyone.</h2>
   <p class="hp-intro-text">Two floors in Alcântara where you can paint a ready-made piece, learn to throw on the wheel, or make the studio your creative home. Whatever you come for, you leave with something made by you.</p>
 </section>
@@ -346,7 +353,7 @@
     <div class="hp-way-body">
       <h3>Pottery Painting</h3>
       <p>Choose from 100+ pieces and bring your design to life. Walk-ins welcome.</p>
-      <span class="hp-arrow">Explore →</span>
+      <span class="hp-arrow">Explore</span>
     </div>
   </a>
   <a href="/en/workshops.html" class="hp-way">
@@ -354,7 +361,7 @@
     <div class="hp-way-body">
       <h3>Pottery Workshops</h3>
       <p>Learn to create with clay on the wheel or by hand, guided by our team.</p>
-      <span class="hp-arrow">Explore →</span>
+      <span class="hp-arrow">Explore</span>
     </div>
   </a>
 </section>
@@ -363,8 +370,7 @@
 <section class="hp-whatson">
   <div class="hp-whatson-head">
     <div>
-      <span class="hp-eyebrow">What's on</span>
-      <h2 class="hp-whatson-title">Upcoming workshops &amp; events</h2>
+      <h2 class="hp-whatson-title">Upcoming workshops</h2>
     </div>
     
   </div>
@@ -417,16 +423,15 @@
   </div>
 
   <div class="hp-whatson-viewall">
-    <a href="/en/workshops.html" class="hp-arrow">View all workshops →</a>
+    <a href="/en/whats-on.html" class="hp-btn hp-btn-outline">See all dates</a>
   </div>
 </section>
 
 <!-- ══ 05 MEMBERSHIP ══ -->
 <section class="hp-member">
   <div class="hp-member-body">
-    <span class="hp-eyebrow">Members</span>
-    <h2>Make the studio your own.</h2>
-    <p>Your own space in the studio: wheels, tools, glazes and the full run of the place. For makers who want to keep creating on their own schedule.</p>
+    <h2>Open Studio</h2>
+<p>Your own space in the studio: wheels, tools, glazes and the full run of the place. For makers who want to keep creating on their own schedule.</p>
     <a href="/en/membership.html" class="hp-btn hp-btn-outline">Join the waitlist</a>
   </div>
 <div class="hp-member-img hp-member-photo" aria-hidden="true" data-bg="/assets/img/studio/ceramic-shelf-desk.jpg"></div>
@@ -437,20 +442,19 @@
 <div class="hp-events-img hp-events-photo" aria-hidden="true" data-bg="/assets/img/experience/Bachelorette.jpg"></div>
   <div class="hp-events-body">
     <h2>Your event, made by hand.</h2>
-    <p>Birthdays, team building, hen parties. Take over the studio for a private creative session.</p>
-    <a href="/en/pottery-teambuilding.html" class="hp-btn hp-btn-light">Request an event</a>
+<p>Birthdays, kids' parties, hen parties and team building. You can also have the studio to yourselves.</p>
+<a href="/en/teambuilding.html" class="hp-btn hp-btn-light">Request an event</a>
   </div>
 </section>
 
 <!-- ══ 07 VISIT US ══ -->
 <section class="hp-visit">
   <div class="hp-visit-head">
-    <span class="hp-eyebrow">Come by</span>
     <h2 class="hp-visit-title">Visit the studio.</h2>
   </div>
   <div class="hp-visit-grid">
     <div class="hp-visit-info">
-      <p class="hp-visit-addr">Rua Jau 23a<br>1300-311 Lisboa, Alcântara</p>
+      <p class="hp-visit-addr">Rua Jau 23a<br>1300-311 Lisboa, Alcântara<br><br>Wednesday to Friday, 13:00 to 20:00<br>Saturday, 10:00 to 20:00<br>Sunday, 10:00 to 18:00</p>
       <a href="https://maps.google.com/?cid=3458042851736995832" target="_blank" rel="noopener" class="hp-btn hp-btn-outline">Open in Maps</a>
     </div>
     <div class="hp-visit-map">
@@ -550,25 +554,29 @@
 
 <!-- Hero-Steuerung -->
 <script>
-  (function () {
-    var slides = document.querySelectorAll('#hpHero .hp-slide');
-    var tabs = document.querySelectorAll('#hpHero .hp-hero-tab');
-    if (!slides.length) return;
-    var i = 0, timer = null;
-    function show(n) {
-      if (window.hpLoadBackground) {
-        window.hpLoadBackground(slides[n]);
-      }
-
-      slides.forEach(function (s, x) { s.classList.toggle('on', x === n); });
-      tabs.forEach(function (t, x) { t.classList.toggle('active', x === n); });
-      i = n;
-    }
-    function play() { timer = setInterval(function () { show((i + 1) % slides.length); }, 6000); }
-    function stop() { clearInterval(timer); }
-    tabs.forEach(function (t) { t.addEventListener('click', function () { stop(); show(+t.dataset.i); }); });
-    play();
-  })();
+(() => {
+  const hero = document.getElementById("hpHero"), bilder = [...hero.querySelectorAll(".hp-slide")], reiter = [...hero.querySelectorAll(".hp-hero-tab")];
+  let i = 0;
+  function zeige(n) {
+    i = (n + bilder.length) % bilder.length;
+    bilder.forEach((b, x) => { b.classList.toggle("on", x === i); b.inert = x !== i; });
+    reiter.forEach((r, x) => { r.classList.toggle("active", x === i); r.setAttribute("aria-pressed", x === i); });
+  }
+  // Der Laufbalken im Reiter ist zugleich die Uhr. Ein Klick hält das Bild an.
+  const halt = () => hero.classList.remove("laeuft");
+  hero.addEventListener("animationend", (e) => { if (e.animationName === "hp-lauf") zeige(i + 1); });
+  reiter.forEach((r, x) => r.addEventListener("click", () => { halt(); zeige(x); }));
+  hero.addEventListener("focusin", () => hero.classList.add("pause"));
+  hero.addEventListener("focusout", () => hero.classList.remove("pause"));
+  let start = null;
+  hero.addEventListener("touchstart", (e) => { start = e.touches[0]; }, { passive: true });
+  hero.addEventListener("touchend", (e) => {
+    const d = e.changedTouches[0], x = d.clientX - start.clientX;
+    if (Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(d.clientY - start.clientY)) { halt(); zeige(i + (x < 0 ? 1 : -1)); }
+  }, { passive: true });
+  zeige(0);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) hero.classList.add("laeuft");
+})();
 </script>
 
 

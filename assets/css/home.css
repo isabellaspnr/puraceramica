@@ -1,0 +1,136 @@
+/* ============================================================
+   STARTSEITE – Überarbeitung Dez 2026 (lädt nach styles.css)
+   ============================================================ */
+.startseite { --blau: #083A78; }
+.startseite :is(.hp-intro-title, .hp-whatson-title, .hp-visit-title, .hp-member-body h2, .hp-events-body h2, .hp-way-body h3, .hp-card h3) { color: var(--blau); text-wrap: balance; letter-spacing: -.015em; }
+.startseite :is(.hp-intro-title, .hp-whatson-title, .hp-visit-title, .hp-member-body h2, .hp-events-body h2) { font-size: clamp(2.1rem, 3.8vw, 3.4rem); line-height: 1.08; margin: 0; }
+.startseite .hp-btn { padding: .95rem 1.7rem; font-size: 1.05rem; letter-spacing: 0; text-transform: none; }
+.startseite .hp-btn-outline { background: var(--blau); border-color: var(--blau); color: #fff; }
+.startseite .hp-btn-outline:hover { background: #052a59; }
+.startseite .hp-btn-light { color: var(--blau); box-shadow: none; }
+.startseite .hp-arrow { font-size: 1.05rem; letter-spacing: 0; text-transform: none; color: var(--blau); border-color: currentColor; }
+.startseite :is(a, button):focus-visible { outline: 3px solid #7fa6d8; outline-offset: 3px; }
+
+/* Hero: genau bildschirmhoch, damit die Reiter immer sichtbar sind */
+.startseite .hp-hero { height: calc(100vh - var(--oben, 96px)); height: calc(100svh - var(--oben, 96px)); min-height: 470px; max-height: 1000px; background: #1b2636; }
+.startseite .hp-slide { align-items: flex-start; justify-content: flex-end; text-align: left; padding: 2rem clamp(1.3rem, 4vw, 4rem) 8.2rem; background-size: cover; background-repeat: no-repeat; transition: opacity .9s ease; }
+.startseite .hp-slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6, 20, 42, .82), rgba(6, 20, 42, .38) 45%, rgba(6, 20, 42, 0) 78%); }
+.startseite .hp-slide > * { position: relative; }
+.startseite .hp-slide .hp-hero-title { color: #fff; font-size: clamp(2.7rem, 6.6vw, 6rem); line-height: 1; letter-spacing: -.03em; max-width: 15ch; text-wrap: balance; }
+.startseite .hp-slide .hp-hero-sub { color: #fff; font-size: clamp(1.08rem, 1.5vw, 1.25rem); line-height: 1.5; margin-top: 1rem; max-width: 42ch; }
+.startseite .hp-hero .hp-btn { margin-top: 1.6rem; }
+.startseite .hp-s1 { background-image: url("/assets/img/home/pottery-painting-hero.jpg"); background-position: center 60%; }
+.startseite .hp-s2 { background-image: url("/assets/img/home/workshops-hero.webp"); background-position: center 30%; }
+.startseite .hp-s3 { background-image: url("/assets/img/home/grupos-hero.webp"); background-position: center 30%; }
+.startseite .hp-s4 { background-image: url("/assets/img/home/open-studio-hero.webp"); background-position: center; }
+
+/* Reiter mit Laufbalken: zeigt, wann das Bild wechselt */
+.startseite .hp-hero-tabs { gap: clamp(.5rem, 1.6vw, 1.6rem); padding: 0 clamp(1.3rem, 4vw, 4rem) 1.3rem; border: 0; background: none; backdrop-filter: none; }
+.startseite .hp-hero-tab { padding: 1rem 0 .7rem; border: 0; text-align: left; background: none; }
+.startseite .hp-hero-tab span { font-size: clamp(.95rem, 1.35vw, 1.2rem); font-weight: 500; letter-spacing: 0; text-transform: none; color: rgba(255, 255, 255, .78); white-space: nowrap; }
+.startseite .hp-hero-tab:is(:hover, .active) { background: none; }
+.startseite .hp-hero-tab:is(:hover, .active) span { color: #fff; }
+.startseite .hp-hero-tab::before, .startseite .hp-hero-tab.active::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .38); }
+.startseite .hp-hero-tab.active::after { background: #fff; transform-origin: left; }
+.startseite .laeuft .hp-hero-tab.active::after { animation: hp-lauf 7s linear both; }
+.startseite .laeuft.pause .hp-hero-tab.active::after { animation-play-state: paused; }
+@keyframes hp-lauf { from { transform: scaleX(0); } }
+
+/* Intro */
+.startseite .hp-intro { max-width: 1400px; padding: 6.5rem 3rem 4.5rem; text-align: left; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; align-items: end; }
+.startseite .hp-intro-text { margin: 0; color: #444; font-size: 1.12rem; line-height: 1.65; max-width: 52ch; }
+
+/* Bemalen und Ton: Text unter dem Bild statt auf dem Motiv */
+.startseite .hp-way { aspect-ratio: auto; overflow: visible; border-radius: 0; }
+.startseite .hp-way-img { position: relative; inset: auto; aspect-ratio: 5 / 4; border-radius: 14px; background-size: cover; filter: none; transition: background-size .6s ease; }
+.startseite .hp-way-painting { background-image: url("/assets/img/home/karte-pintar.webp"); background-position: center 30%; }
+.startseite .hp-way-workshops { background-image: url("/assets/img/home/karte-workshops.webp"); background-position: center 35%; }
+.startseite .hp-way-body { position: static; padding: 1.4rem 0 0; background: none; }
+.startseite .hp-way-body p { color: #444; font-size: 1.08rem; max-width: 46ch; margin: .4rem 0 1rem; }
+.startseite .hp-way-body .hp-arrow { color: var(--blau); border-color: currentColor; }
+
+/* Workshops: das Bild unter der Maus wird breiter */
+.startseite .hp-whatson { max-width: 1400px; }
+.startseite .hp-whatson-head { align-items: end; margin-bottom: 2rem; }
+.startseite .hp-card-cat { font-size: .95rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: #55606f; }
+.startseite .hp-card h3 { font-size: 1.35rem; margin: .1rem 0 .3rem; }
+.startseite .hp-card-meta span { font-size: .98rem; color: #55606f; }
+@media (min-width: 901px) {
+  .startseite .hp-cards { display: flex; gap: 1rem; }
+  .startseite .hp-card { flex: 1 1 0; min-width: 0; transition: flex-grow .5s ease; }
+  .startseite .hp-card:is(:hover, :focus-visible) { flex-grow: 1.7; }
+  .startseite .hp-card-img { aspect-ratio: auto; height: 440px; background-size: cover; background-position: center; }
+  .startseite .hp-card:hover .hp-card-img { transform: none; }
+}
+
+/* Kleinere Bilddateien für schnelles Laden */
+.startseite .hp-card-wheel-two { background-image: url("/assets/img/home/karte-torno.webp"); }
+.startseite .hp-card-four-week { background-image: url("/assets/img/home/karte-curso.webp"); }
+.startseite .hp-card-handbuilding { background-image: url("/assets/img/home/karte-modelagem.webp"); }
+.startseite .hp-member-photo { background-image: url("/assets/img/home/open-studio-regal.webp"); }
+
+/* Open Studio und Gruppen */
+.startseite .hp-member { background: #E6EEF9; }
+.startseite .hp-member-body { padding: 5rem clamp(1.6rem, 5vw, 5rem); }
+.startseite .hp-member-body p, .startseite .hp-events-body p { color: #333f50; font-size: 1.12rem; line-height: 1.6; margin: 1.1rem 0 1.8rem; max-width: 42ch; }
+.startseite .hp-events { display: grid; grid-template-columns: 1fr 1fr; height: auto; min-height: 0; }
+.startseite .hp-events-img { position: static; min-height: 480px; background: url("/assets/img/home/festa.webp") center / cover; }
+.startseite .hp-events-body { position: static; align-items: flex-start; text-align: left; padding: 5rem clamp(1.6rem, 5vw, 5rem); background: #FBF9F2; }
+.startseite .hp-events-body .hp-btn { background: var(--blau); color: #fff; }
+
+/* Besuch */
+.startseite .hp-visit { max-width: 1400px; }
+.startseite .hp-visit-head { text-align: left; margin-bottom: 1.6rem; }
+.startseite .hp-visit-addr { color: #333; font-size: 1.12rem; line-height: 1.65; }
+
+@media (max-width: 900px) {
+  .startseite .hp-intro { grid-template-columns: 1fr; padding: 3.6rem 1.4rem 2.6rem; }
+  .startseite .hp-events { grid-template-columns: 1fr; }
+  .startseite :is(.hp-events-img, .hp-member-img) { min-height: 0; height: 300px; }
+  .startseite :is(.hp-events-body, .hp-member-body) { padding: 2.8rem 1.4rem 3.2rem; }
+  .startseite .hp-ways { gap: 2.6rem; }
+  .startseite .hp-card h3 { font-size: 1.15rem; }
+  .startseite .hp-cards { gap: 1.8rem .9rem; }
+}
+@media (max-width: 768px) {
+  .startseite .hp-s1 { background-image: url("/assets/img/home/pottery-painting-hero-mobile.jpg"); background-position: 78% center; }
+  .startseite .hp-slide { padding-bottom: 6.2rem; }
+  .startseite .hp-hero-tabs { padding-bottom: .5rem; }
+  .startseite .hp-hero-tab { min-height: 48px; }
+  .startseite .hp-hero-tab span { font-size: .86rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .startseite :is(.hp-slide, .hp-card, .hp-way-img) { transition: none; }
+}
+
+/* Handy: Workshops zum Wischen, die mittlere Karte ist am größten */
+@media (max-width: 900px) {
+  .startseite .hp-cards { display: flex; gap: .9rem; margin: 0 -1.4rem; padding: 0 1.4rem .6rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 1.4rem; scrollbar-width: none; }
+  .startseite .hp-card { flex: 0 0 min(72vw, 320px); scroll-snap-align: start; }
+}
+
+/* Bewegung beim Scrollen: reines CSS. Browser ohne Unterstützung zeigen die Seite ruhig. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Hero-Bilder bleiben beim Scrollen leicht zurück */
+    .startseite .hp-slide { isolation: isolate; }
+    .startseite .hp-slide::before { z-index: -1; }
+    .startseite .hp-slide::after { content: ""; position: absolute; inset: -9% 0 0; z-index: -2; background: inherit; animation: hp-tiefe linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    @keyframes hp-tiefe { to { transform: translateY(20%) scale(1.06); } }
+
+    /* Fotos zoomen in ihrem Rahmen langsam zurück */
+    .startseite :is(.hp-way-img, .hp-member-img, .hp-events-img) { position: relative; overflow: hidden; }
+    .startseite :is(.hp-way-img, .hp-member-img, .hp-events-img)::before { content: ""; position: absolute; inset: 0; background: inherit; animation: hp-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    @keyframes hp-zoom { from { transform: scale(1.22); } }
+
+    /* Überschriften füllen sich mit Farbe */
+    .startseite :is(.hp-intro-title, .hp-whatson-title, .hp-visit-title) { animation: hp-farbe linear both; animation-timeline: view(); animation-range: entry 20% cover 32%; }
+    @keyframes hp-farbe { from { color: #b4c8e4; } }
+
+    /* Handy: Karten wachsen, wenn sie in die Mitte kommen */
+    @media (max-width: 900px) {
+      .startseite .hp-card-img { animation: hp-karte linear both; animation-timeline: view(inline); }
+      @keyframes hp-karte { 0%, 100% { transform: scale(.86); } 35%, 65% { transform: scale(1); } }
+    }
+  }
+}
