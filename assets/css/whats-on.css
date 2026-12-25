@@ -454,3 +454,56 @@
 }
 .calendar-event:has(.event-sold-out) .calendar-event-title,
 .upcoming-event:has(.event-sold-out) h3 { color: #666; }
+
+/* ============================================================
+   FORTLAUFENDER WOCHENKALENDER (Dez 2026)
+   ============================================================ */
+.whats-on-intro { margin-bottom: 40px; }
+.kal [hidden] { display: none !important; }
+.kal-auswahl { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; margin-bottom: 28px; scrollbar-width: none; }
+.kal-knopf, .kal-mehr {
+  appearance: none; flex-shrink: 0; min-height: 44px; padding: 0 18px;
+  border: 1px solid #d3d8e0; border-radius: 22px; background: #fff; color: #333;
+  font: inherit; font-size: .9rem; cursor: pointer; transition: border-color .2s, background .2s;
+}
+.kal-knopf:first-letter { text-transform: uppercase; }
+.kal-knopf:hover, .kal-mehr:hover { border-color: #083A78; }
+.kal-knopf[aria-pressed="true"] { background: #083A78; border-color: #083A78; color: #fff; }
+.kal-knopf:focus-visible, .kal-mehr:focus-visible, .kal .calendar-event:focus-visible { outline: 2px solid #083A78; outline-offset: 2px; }
+.kal-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 24px; margin-bottom: 16px; }
+.kal-titel { margin: 0; font-family: var(--serif); font-size: 1.8rem; font-weight: 500; line-height: 1.2; }
+.kal-titel:first-letter { text-transform: uppercase; }
+.kal-kopf .whats-on-legend { margin: 0; }
+.kal-wochentage, .kal-woche { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.kal-wochentage span { padding: 8px 10px; font-size: .8rem; color: #666; }
+.kal-woche { border-top: 1px solid #e3e3e3; }
+.kal-tag { min-height: 118px; padding: 10px 6px 14px; display: flex; flex-direction: column; gap: 6px; }
+.kal-tag + .kal-tag { border-left: 1px solid #f0f0f0; }
+.kal-datum { padding: 0 4px 2px; font-size: .85rem; color: #555; }
+.kal-lang { display: none; }
+.kal-tag.vorbei .kal-datum { color: #bbb; }
+.kal-tag.heute .kal-kurz { display: inline-block; min-width: 26px; padding: 0 7px; border-radius: 13px; background: #083A78; color: #fff; line-height: 26px; text-align: center; }
+.kal-tag.anderer-monat { background: #fafafa; }
+.kal-tag.anderer-monat > * { opacity: .6; }
+.kal .calendar-event { border: 0; border-radius: 8px; padding: 9px 10px; }
+.kal .calendar-event:hover { filter: brightness(.96); }
+.kal .calendar-event-time { font-size: .76rem; color: #555; }
+.kal .calendar-event-title { font-size: .86rem; }
+.kal .calendar-event-detail { font-size: .74rem; color: #666; }
+.kal-mehr { display: block; margin: 28px auto 0; padding: 0 26px; }
+.kal-leer { padding: 2rem 0; color: #555; }
+
+@media (max-width: 800px) {
+  .kal-auswahl { margin: 0 -20px 24px; padding: 4px 20px; }
+  .kal-wochentage { display: none; }
+  .kal-woche { display: block; border: 0; }
+  .kal-tag { min-height: 0; padding: 0 0 20px; border: 0 !important; background: none !important; }
+  .kal-tag:not(:has(.calendar-event)) { display: none; }
+  .kal-kurz { display: none !important; }
+  .kal-lang { display: inline; font-weight: 600; color: #222; }
+  .kal-lang:first-letter { text-transform: uppercase; }
+  .kal-tag.heute .kal-lang { color: #083A78; }
+  .kal .calendar-event { padding: 13px 14px; }
+  .kal .calendar-event-title { font-size: 1rem; }
+  .kal .calendar-event-time, .kal .calendar-event-detail { font-size: .85rem; }
+}
