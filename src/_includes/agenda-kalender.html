@@ -1,0 +1,94 @@
+{# Fortlaufender Wochenkalender für Agenda (PT) und What's On (EN). Braucht: events, lang #}
+{% set k = events | kalender(lang) %}
+{% set pt = lang == "pt" %}
+<section class="kal" aria-label="{{ 'Calendário de workshops' if pt else 'Workshop calendar' }}">
+
+  <div class="kal-auswahl">
+    <button type="button" class="kal-knopf" data-kal-monat="" aria-pressed="true">{{ "Próximas semanas" if pt else "Next weeks" }}</button>
+    {% for m in k.monate %}<button type="button" class="kal-knopf" data-kal-monat="{{ m.key }}" aria-pressed="false">{{ m.label }}</button>
+    {% endfor %}
+  </div>
+
+  <div class="kal-kopf">
+    <h2 class="kal-titel" aria-live="polite"></h2>
+    <div class="whats-on-legend">
+      <span class="legend-item"><span class="legend-dot legend-dot--wheel"></span>{{ "Roda de Oleiro" if pt else "Pottery Wheel" }}</span>
+      <span class="legend-item"><span class="legend-dot legend-dot--handbuilding"></span>{{ "Modelagem Manual" if pt else "Handbuilding" }}</span>
+      <span class="legend-item"><span class="legend-dot legend-dot--special"></span>{{ "Especiais" if pt else "Special" }}</span>
+    </div>
+  </div>
+
+  <div class="kal-wochentage" aria-hidden="true">
+    {% for t in k.wochentage %}<span>{{ t }}</span>{% endfor %}
+  </div>
+
+  {% for woche in k.wochen %}
+  <div class="kal-woche" data-woche="{{ woche.start }}">
+    {% for tag in woche.tage %}
+    <div class="kal-tag" data-tag="{{ tag.date }}">
+      <span class="kal-datum"><span class="kal-kurz">{{ tag.kurz }}</span><span class="kal-lang">{{ tag.lang }}</span></span>
+      {% for event in tag.events %}
+      <a href="{{ event.url }}" class="calendar-event calendar-event--{{ event.calendarCategory or 'wheel' }}" data-termin="{{ event.serviceId }}|{{ event.date }}|{{ event.start }}" data-ende="{{ event.date }}T{{ event.end or '23:59' }}">
+        <span class="calendar-event-time">{{ event.start }}–{{ event.end }}</span>
+        <span class="calendar-event-title">{{ event.shortTitle }}</span>
+        {% if event.soldOut %}<span class="event-sold-out">{{ "Esgotado" if pt else "Sold out" }}</span>{% endif %}
+        {% if event.cohortLabel %}<span class="calendar-event-detail">{{ "Início do curso" if pt else "Course starts" }}</span>
+        {% elif event.language %}<span class="calendar-event-detail">{% if pt %}{{ event.language | replace("English", "Inglês") | replace("Portuguese", "Português") | replace(" & ", " e ") }}{% else %}{{ event.language }}{% endif %}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+
+  <p class="kal-leer" hidden>{{ "Novas datas em breve." if pt else "New dates coming soon." }}</p>
+  <button type="button" class="kal-mehr">{{ "Mostrar mais semanas" if pt else "Show more weeks" }}</button>
+</section>
+
+<script>
+(() => {
+  const kal = document.querySelector(".kal"), pt = document.documentElement.lang.startsWith("pt");
+  const jetzt = new Date().toLocaleString("sv-SE", { timeZone: "Europe/Lisbon" }).replace(" ", "T").slice(0, 16), heute = jetzt.slice(0, 10);
+
+  // Vergangenes verschwindet, der heutige Tag wird markiert
+  kal.querySelectorAll("[data-ende]").forEach((e) => { if (e.dataset.ende <= jetzt) e.remove(); });
+  kal.querySelectorAll(".kal-tag").forEach((t) => {
+    t.classList.toggle("vorbei", t.dataset.tag < heute);
+    if (t.dataset.tag === heute) t.classList.add("heute");
+  });
+
+  const wochen = [...kal.querySelectorAll(".kal-woche")], knoepfe = [...kal.querySelectorAll("[data-kal-monat]")];
+  const tage = (w) => [...w.querySelectorAll(".kal-tag")], mehr = kal.querySelector(".kal-mehr");
+  const erste = wochen.findIndex((w) => w.querySelector("[data-ende]"));
+  kal.querySelector(".kal-leer").hidden = erste >= 0;
+  if (erste < 0) { wochen.forEach((w) => (w.hidden = true)); mehr.hidden = true; return; }
+
+  const name = (tag, jahr) => new Intl.DateTimeFormat(pt ? "pt-PT" : "en-GB", { month: "long", ...(jahr && { year: "numeric" }), timeZone: "UTC" }).format(new Date(tag + "T12:00:00Z"));
+  let von = erste, bis = erste + 4, monat = "";
+
+  function zeige() {
+    bis = Math.min(bis, wochen.length);
+    wochen.forEach((w, i) => (w.hidden = i < von || i >= bis));
+    kal.querySelectorAll(".kal-tag").forEach((t) => t.classList.toggle("anderer-monat", !!monat && !t.dataset.tag.startsWith(monat)));
+    knoepfe.forEach((b) => b.setAttribute("aria-pressed", b.dataset.kalMonat === monat));
+    const a = monat ? monat + "-01" : tage(wochen[von])[0].dataset.tag, z = monat ? a : tage(wochen[bis - 1])[6].dataset.tag;
+    kal.querySelector(".kal-titel").textContent = a.slice(0, 7) === z.slice(0, 7) ? name(a, true) : `${name(a, a.slice(0, 4) !== z.slice(0, 4))} – ${name(z, true)}`;
+    mehr.hidden = !!monat || bis >= wochen.length;
+  }
+
+  knoepfe.forEach((b) => {
+    const m = b.dataset.kalMonat;
+    const passend = wochen.map((w, i) => (i >= erste && tage(w).some((t) => t.dataset.tag.startsWith(m) && t.querySelector("[data-ende]")) ? i : -1)).filter((i) => i >= 0);
+    if (m && !passend.length) { b.remove(); return; }
+    b.addEventListener("click", () => {
+      monat = m;
+      const imMonat = wochen.map((w, i) => (i >= erste && tage(w).some((t) => t.dataset.tag.startsWith(m)) ? i : -1)).filter((i) => i >= 0);
+      von = m ? imMonat[0] : erste;
+      bis = m ? imMonat.at(-1) + 1 : erste + 4;
+      zeige();
+    });
+  });
+  mehr.addEventListener("click", () => { bis += 4; zeige(); });
+  zeige();
+})();
+</script>

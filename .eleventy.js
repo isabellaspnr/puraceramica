@@ -99,6 +99,32 @@ const sorted = [...sessions]
     return karten;
   });
 
+  // Fortlaufende Wochen ab der aktuellen Woche bis zum letzten Termin
+  eleventyConfig.addFilter("kalender", function (events, lang) {
+    const zeit = (tag) => new Date(`${tag}T12:00:00Z`), iso = (d) => d.toISOString().slice(0, 10);
+    const text = (d, opt) => new Intl.DateTimeFormat(lang === "pt" ? "pt-PT" : "en-GB", { ...opt, timeZone: "UTC" }).format(d);
+    const start = zeit(iso(new Date()));
+    start.setUTCDate(start.getUTCDate() - ((start.getUTCDay() + 6) % 7));
+    const letzter = events.length ? events[events.length - 1].date : "", wochen = [];
+    for (const d = new Date(start); iso(d) <= letzter; ) {
+      const woche = { start: iso(d), tage: [] };
+      for (let i = 0; i < 7; i++, d.setUTCDate(d.getUTCDate() + 1)) {
+        const erster = d.getUTCDate() === 1;
+        woche.tage.push({
+          date: iso(d),
+          kurz: erster ? text(d, { day: "numeric", month: "long" }) : String(d.getUTCDate()),
+          lang: text(d, { weekday: "long", day: "numeric", month: "long" }),
+          events: events.filter((e) => e.date === iso(d)),
+        });
+      }
+      wochen.push(woche);
+    }
+    const monate = [...new Set(events.filter((e) => e.date >= iso(start)).map((e) => e.date.slice(0, 7)))]
+      .map((key) => ({ key, label: text(zeit(`${key}-01`), { month: "long" }) }));
+    const wochentage = lang === "pt" ? ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    return { wochen, monate, wochentage };
+  });
+
   eleventyConfig.addPassthroughCopy("src/sitemap.xml");
 
   eleventyConfig.addFilter("workshopInstructors", function (sessions, instructorData) {
