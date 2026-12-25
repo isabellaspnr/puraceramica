@@ -85,6 +85,20 @@ const sorted = [...sessions]
     return plan.filter((p) => p.service && p.date >= heute);
   });
 
+  eleventyConfig.addFilter("kartenPlan", function (allWorkshops, lang) {
+    const heute = new Date().toISOString().slice(0, 10), karten = {};
+    for (const w of Object.values(allWorkshops || {})) {
+      const url = w?.[lang]?.url;
+      if (!url) continue;
+      const termine = [
+        ...(w.dates || []).map((s) => [serviceId(w.booking?.url), s.date, s.start]),
+        ...(w.cohorts || []).map((c) => [serviceId(c.booking?.url), c.startDate, c.sessions[0].start]),
+      ].filter((t) => t[0] && t[1] >= heute).map((t) => t.join("|"));
+      if (termine.length) karten[url] = termine;
+    }
+    return karten;
+  });
+
   eleventyConfig.addPassthroughCopy("src/sitemap.xml");
 
   eleventyConfig.addFilter("workshopInstructors", function (sessions, instructorData) {
