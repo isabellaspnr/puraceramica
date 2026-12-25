@@ -77,6 +77,7 @@
 
 <!-- STYLESHEET -->
 <link rel="stylesheet" href="../assets/css/styles.css?v=20261223-r1">
+<link rel="stylesheet" href="/assets/css/home.css?v=20261225">
 
 
 <!-- SCHEMA.ORG STRUCTURED DATA -->
@@ -218,39 +219,45 @@
 
 </head>
 
-<body>
+<body class="startseite">
 
 {% include "header-pt.html" %}
 
 
 <!-- ══ 01 HERO ══ -->
 <section class="hp-hero" id="hpHero" aria-label="Hero">
+<script>(() => { const h = document.getElementById("hpHero"); h.style.setProperty("--oben", h.offsetTop + "px"); })();</script>
 <div class="hp-slide hp-s1 on">
 <h1 class="hp-hero-title">Pinte a sua própria cerâmica em Lisboa.</h1>
 <p class="hp-hero-sub">Não é preciso experiência. Escolha uma peça, escolha as suas cores e torne-a sua.</p>
 <a href="https://puraceramicalisboa.simplybook.it/v2/#book" class="hp-btn hp-btn-light" target="_blank" rel="noopener">Marcar uma sessão</a>
 </div>
-<div class="hp-slide hp-s2" data-bg="/assets/img/home/pottery-workshops-hero.jpg">
-<h1 class="hp-hero-title">Crie cerâmica do zero.</h1>
+<div class="hp-slide hp-s2">
+<h2 class="hp-hero-title">Crie cerâmica do zero.</h2>
 <p class="hp-hero-sub">Aprenda a trabalhar na roda de oleiro ou a modelar à mão no nosso estúdio em Lisboa.</p>
 <a href="/pt/workshops.html" class="hp-btn hp-btn-light">Ver workshops</a>
 </div>
-<div class="hp-slide hp-s3" data-bg="/assets/img/home/members-hero.jpg">
-<h1 class="hp-hero-title">Faça do estúdio o seu espaço.</h1>
+<div class="hp-slide hp-s3">
+<h2 class="hp-hero-title">Celebrem à volta da mesa.</h2>
+<p class="hp-hero-sub">Aniversários, despedidas de solteira, festas de crianças e equipas.</p>
+<a href="/pt/teambuilding.html" class="hp-btn hp-btn-light">Pedir um evento</a>
+</div>
+<div class="hp-slide hp-s4">
+<h2 class="hp-hero-title">Faça do estúdio o seu espaço.</h2>
 <p class="hp-hero-sub">Um espaço para trabalhar de forma independente, conhecer outros criadores e continuar a criar.</p>
 <a href="/pt/membership.html" class="hp-btn hp-btn-light">Entrar na lista de espera</a>
 </div>
 
-<div class="hp-hero-tabs">
-<button class="hp-hero-tab active" data-i="0"><span>Pintar</span></button>
-<button class="hp-hero-tab" data-i="1"><span>Criar</span></button>
-<button class="hp-hero-tab" data-i="2"><span>Membros</span></button>
+<div class="hp-hero-tabs" role="group" aria-label="Escolher imagem">
+<button type="button" class="hp-hero-tab active"><span>Pintar</span></button>
+<button type="button" class="hp-hero-tab"><span>Workshops</span></button>
+<button type="button" class="hp-hero-tab"><span>Grupos</span></button>
+<button type="button" class="hp-hero-tab"><span>Open Studio</span></button>
 </div>
 </section>
 
 <!-- ══ 02 INTRO ══ -->
 <section class="hp-intro">
-<span class="hp-eyebrow">Bem-vindo ao nosso estúdio</span>
 <h2 class="hp-intro-title">Um estúdio de cerâmica para todos.</h2>
 <p class="hp-intro-text">Dois pisos em Alcântara onde pode pintar uma peça já feita, aprender a trabalhar na roda de oleiro ou fazer do estúdio a sua casa criativa. Seja qual for o motivo da sua visita, sai sempre com algo feito por si.</p>
 </section>
@@ -262,15 +269,15 @@
 <div class="hp-way-body">
 <h3>Pintura de Cerâmica</h3>
 <p>Escolha entre mais de 100 peças e dê vida ao seu design. Aceitamos visitas sem marcação.</p>
-<span class="hp-arrow">Explorar →</span>
+<span class="hp-arrow">Explorar</span>
 </div>
 </a>
 <a href="/pt/workshops.html" class="hp-way">
 <div class="hp-way-img hp-way-workshops" aria-hidden="true" data-bg="/assets/img/home/pottery-workshops-card.jpg"></div>
 <div class="hp-way-body">
-<h3>Workshops de Olaria</h3>
+<h3>Workshops de barro</h3>
 <p>Aprenda a criar com barro na roda ou à mão, com o apoio da nossa equipa.</p>
-<span class="hp-arrow">Explorar →</span>
+<span class="hp-arrow">Explorar</span>
 </div>
 </a>
 </section>
@@ -279,8 +286,7 @@
 <section class="hp-whatson">
 <div class="hp-whatson-head">
 <div>
-<span class="hp-eyebrow">Agenda</span>
-<h2 class="hp-whatson-title">Próximos workshops e eventos</h2>
+<h2 class="hp-whatson-title">Próximos workshops</h2>
 </div>
 </div>
 <div class="hp-cards">
@@ -332,15 +338,14 @@
 </div>
 
   <div class="hp-whatson-viewall">
-    <a href="/pt/workshops.html" class="hp-arrow">Ver todos os workshops →</a>
+    <a href="/pt/agenda.html" class="hp-btn hp-btn-outline">Ver todas as datas</a>
   </div>
 </section>
 
 <!-- ══ 05 MEMBERSHIP ══ -->
 <section class="hp-member">
 <div class="hp-member-body">
-<span class="hp-eyebrow">Membros</span>
-<h2>Faça do estúdio o seu espaço.</h2>
+<h2>Open Studio</h2>
 <p>O seu próprio espaço no estúdio: rodas, ferramentas, vidrados e acesso total ao espaço. Para quem quer continuar a criar ao seu próprio ritmo.</p>
 <a href="/pt/membership.html" class="hp-btn hp-btn-outline">Entrar na lista de espera</a>
 </div>
@@ -352,7 +357,7 @@
 <div class="hp-events-img hp-events-photo" aria-hidden="true" data-bg="/assets/img/experience/Bachelorette.jpg"></div>
 <div class="hp-events-body">
 <h2>O seu evento, feito à mão.</h2>
-<p>Aniversários, teambuilding, despedidas de solteira. Reserve o estúdio só para si numa sessão criativa privada.</p>
+<p>Aniversários, festas de crianças, despedidas de solteira e teambuilding. Também com o estúdio só para o vosso grupo.</p>
 <a href="/pt/teambuilding.html" class="hp-btn hp-btn-light">Pedir um evento</a>
 </div>
 </section>
@@ -360,12 +365,11 @@
 <!-- ══ 07 VISIT US ══ -->
 <section class="hp-visit">
 <div class="hp-visit-head">
-<span class="hp-eyebrow">Venha visitar-nos</span>
 <h2 class="hp-visit-title">Visite o estúdio.</h2>
 </div>
 <div class="hp-visit-grid">
 <div class="hp-visit-info">
-<p class="hp-visit-addr">Rua Jau 23a<br>1300-311 Lisboa, Alcântara</p>
+<p class="hp-visit-addr">Rua Jau 23a<br>1300-311 Lisboa, Alcântara<br><br>Quarta a sexta, 13:00 às 20:00<br>Sábado, 10:00 às 20:00<br>Domingo, 10:00 às 18:00</p>
 <a href="https://maps.google.com/?cid=3458042851736995832" target="_blank" rel="noopener" class="hp-btn hp-btn-outline">Abrir no Maps</a>
 </div>
 <div class="hp-visit-map">
@@ -377,23 +381,31 @@ title="Localização da PURACERÂMICA"></iframe>
 </div>
 </section>
 
-<!-- Controlo do Hero -->
+<!-- Hero-Steuerung -->
 <script>
-  (function () {
-var slides = document.querySelectorAll('#hpHero .hp-slide');
-var tabs = document.querySelectorAll('#hpHero .hp-hero-tab');
-if (!slides.length) return;
-var i = 0, timer = null;
-function show(n) {
-slides.forEach(function (s, x) { s.classList.toggle('on', x === n); });
-tabs.forEach(function (t, x) { t.classList.toggle('active', x === n); });
-i = n;
-    }
-function play() { timer = setInterval(function () { show((i + 1) % slides.length); }, 6000); }
-function stop() { clearInterval(timer); }
-tabs.forEach(function (t) { t.addEventListener('click', function () { stop(); show(+t.dataset.i); }); });
-play();
-  })();
+(() => {
+  const hero = document.getElementById("hpHero"), bilder = [...hero.querySelectorAll(".hp-slide")], reiter = [...hero.querySelectorAll(".hp-hero-tab")];
+  let i = 0;
+  function zeige(n) {
+    i = (n + bilder.length) % bilder.length;
+    bilder.forEach((b, x) => { b.classList.toggle("on", x === i); b.inert = x !== i; });
+    reiter.forEach((r, x) => { r.classList.toggle("active", x === i); r.setAttribute("aria-pressed", x === i); });
+  }
+  // Der Laufbalken im Reiter ist zugleich die Uhr. Ein Klick hält das Bild an.
+  const halt = () => hero.classList.remove("laeuft");
+  hero.addEventListener("animationend", (e) => { if (e.animationName === "hp-lauf") zeige(i + 1); });
+  reiter.forEach((r, x) => r.addEventListener("click", () => { halt(); zeige(x); }));
+  hero.addEventListener("focusin", () => hero.classList.add("pause"));
+  hero.addEventListener("focusout", () => hero.classList.remove("pause"));
+  let start = null;
+  hero.addEventListener("touchstart", (e) => { start = e.touches[0]; }, { passive: true });
+  hero.addEventListener("touchend", (e) => {
+    const d = e.changedTouches[0], x = d.clientX - start.clientX;
+    if (Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(d.clientY - start.clientY)) { halt(); zeige(i + (x < 0 ? 1 : -1)); }
+  }, { passive: true });
+  zeige(0);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) hero.classList.add("laeuft");
+})();
 </script>
 
 

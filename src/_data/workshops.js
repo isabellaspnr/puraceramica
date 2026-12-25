@@ -224,7 +224,7 @@ module.exports = {
     pt: {
       title: "Workshop de Modelagem Manual",
       shortTitle: "Modelagem Manual",
-      pageTag: "Workshops de Cerâmica · Sessão Única",
+      pageTag: "Workshops de barro · Sessão Única",
 
       seo: {
         title: "Workshop de Modelagem Manual em Lisboa | PURACERÂMICA",
@@ -1948,7 +1948,7 @@ dates: [],
     pt: {
       title: "Workshop de Nerikomi",
       shortTitle: "Nerikomi",
-      pageTag: "Workshop de Cerâmica · Edição Especial",
+      pageTag: "Workshop de barro · Edição Especial",
 
       seo: {
         title: "Workshop de Nerikomi em Lisboa | PURACERÂMICA",
