@@ -400,7 +400,7 @@
               {% endif %}
 
               {% if cohort.language %}
-                &nbsp;·&nbsp; {{ cohort.language }}
+                &nbsp;·&nbsp; {% if lang == "pt" %}{{ cohort.language | replace("English", "Inglês") | replace("Portuguese", "Português") | replace(" & ", " e ") }}{% else %}{{ cohort.language }}{% endif %}
               {% endif %}
             </p>
           {% endif %}
@@ -573,7 +573,7 @@
     {% endif %}
 
     {% if session.language %}
-      &nbsp;·&nbsp; {{ session.language }}
+      &nbsp;·&nbsp; {% if lang == "pt" %}{{ session.language | replace("English", "Inglês") | replace("Portuguese", "Português") | replace(" & ", " e ") }}{% else %}{{ session.language }}{% endif %}
     {% endif %}
   </span>
 {% endif %}

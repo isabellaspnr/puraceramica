@@ -338,7 +338,7 @@ permalink: /pt/agenda.html
                         {% elif event.language %}
 
                           <p>
-                            {{ event.language }}
+                            {{ event.language | replace("English", "Inglês") | replace("Portuguese", "Português") | replace(" & ", " e ") }}
                           </p>
 
                         {% endif %}
