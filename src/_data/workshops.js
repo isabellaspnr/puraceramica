@@ -1259,7 +1259,7 @@ module.exports = {
           "Learn pottery wheel techniques in Lisbon in a four-week course with a maximum of two participants. Four 2-hour sessions with individual guidance.",
       },
 
-      schedule: "Wednesdays · 11:00–13:00 · 4 consecutive weeks",
+      schedule: "Sundays · 11:00–13:00 · 4 consecutive weeks",
 
       levelLabel: "Beginner",
       languageLabel: "Portuguese",
@@ -1286,7 +1286,7 @@ module.exports = {
           },
           {
             title: "Four consecutive weeks",
-            text: "Your booking includes four 2-hour sessions on consecutive Wednesdays.",
+            text: "Your booking includes four 2-hour sessions on consecutive Sundays.",
           },
           {
             title: "Maximum two participants",
@@ -1313,7 +1313,7 @@ module.exports = {
           "Aprenda as bases da roda de oleiro num curso de quatro semanas em Lisboa, com um máximo de dois participantes. Quatro sessões de 2 horas com acompanhamento individual.",
       },
 
-      schedule: "Quartas-feiras · 11:00–13:00 · 4 semanas consecutivas",
+      schedule: "Domingos · 11:00–13:00 · 4 semanas consecutivas",
 
       levelLabel: "Principiante",
       languageLabel: "Português",
@@ -1342,7 +1342,7 @@ module.exports = {
           },
           {
             title: "Quatro semanas consecutivas",
-            text: "A sua reserva inclui quatro sessões de 2 horas em quartas-feiras consecutivas.",
+            text: "A sua reserva inclui quatro sessões de 2 horas em domingos consecutivos.",
           },
           {
             title: "Máximo de dois participantes",
