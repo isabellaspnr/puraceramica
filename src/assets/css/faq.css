@@ -176,6 +176,7 @@
 
 /* Answer */
 .answer {
+  box-sizing: content-box;
   max-height: 0;
   overflow: hidden;
   transition: max-height 400ms ease, padding 300ms ease;
