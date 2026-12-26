@@ -1,0 +1,74 @@
+{% set t = pintar[sprache] %}
+<main class="ps">
+<section class="he">
+  <div class="ht">
+    <h1>{{ t.titel }}</h1>
+    {% for x in t.intro %}<p>{{ x }}</p>{% endfor %}
+    <div class="kn"><a class="bt" href="https://puraceramicalisboa.simplybook.it/v2/#book" target="_blank" rel="noopener">{{ t.reservar }}</a><a class="tl" href="#pecas">{{ t.verPecas }}</a></div>
+  </div>
+  <div class="hb"><img src="/assets/img/pintar/hero.webp" srcset="/assets/img/pintar/hero-m.webp 860w, /assets/img/pintar/hero.webp 1418w" sizes="(max-width: 800px) 100vw, 53vw" alt="{{ t.heroAlt }}" width="1418" height="1054" fetchpriority="high"></div>
+</section>
+
+<section class="xp-how">
+  <span class="hp-eyebrow">{{ t.passos.oben }}</span>
+  <h2 class="xp-how-title">{{ t.passos.titel }}</h2>
+  <div class="xp-steps">
+    {% for s in t.passos.liste %}<div class="xp-step">
+      <img src="/assets/img/icons/Schritt{{ loop.index }} copy.png" alt="" width="80" height="80" loading="lazy">
+      <span class="xp-step-num">0{{ loop.index }}</span>
+      <h3>{{ s[0] }}</h3>
+      <p>{{ s[1] }}</p>
+    </div>{% endfor %}
+  </div>
+</section>
+
+<section class="ins">
+  <h2>{{ t.recordacoes.titel }}</h2>
+  <div class="i2">
+    {% for r in t.recordacoes.liste %}<article class="al">
+      <div class="mb2 m-{{ r.klasse }}"><img src="/assets/img/pintar/{{ r.bild }}" alt="{{ r.alt }}" loading="lazy"></div>
+      <details><summary>{{ r.titel }}</summary><div class="ab"><p>{{ r.text }}</p><dl>{% for i in r.info %}<div><dt>{{ i[0] }}</dt><dd>{{ i[1] }}</dd></div>{% endfor %}</dl><div class="kn"><a class="bt" href="https://puraceramicalisboa.simplybook.it/v2/#book" target="_blank" rel="noopener">{{ t.reservar }}</a></div></div></details>
+    </article>{% endfor %}
+  </div>
+</section>
+
+<section class="ev" id="grupos">
+  <div class="ef"><img src="/assets/img/pintar/celebrar.webp" srcset="/assets/img/pintar/celebrar-m.webp 900w, /assets/img/pintar/celebrar.webp 2000w" sizes="100vw" alt="{{ t.celebrar.alt }}" loading="lazy"></div>
+  <div class="eg">
+    <div><h2>{{ t.celebrar.titel }}</h2><p>{{ t.celebrar.text }}</p><dl class="gr">{% for i in t.celebrar.tamanho %}<div><dt>{{ i[0] }}</dt><dd>{{ i[1] }}</dd></div>{% endfor %}</dl></div>
+    <div class="al">
+      {% for e in t.celebrar.liste %}<details name="ev"><summary>{{ e.titel }}</summary><div class="ab"><p>{{ e.text }}</p><dl>{% for i in e.info %}<div><dt>{{ i[0] }}</dt><dd>{{ i[1] }}</dd></div>{% endfor %}</dl><div class="kn"><a class="bt" href="{{ t.grupos }}">{{ t.celebrar.botao }}</a></div></div></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="ra" id="pecas">
+  <div class="rf"><img src="/assets/img/pintar/prateleiras.webp" srcset="/assets/img/pintar/prateleiras-m.webp 1300w, /assets/img/pintar/prateleiras.webp 2200w" sizes="(max-width: 800px) 180vw, 100vw" alt="{{ t.regal.alt }}" loading="lazy"></div>
+  <div class="rk"><h2>{{ t.regal.titel }}</h2><p>{{ t.regal.text }}</p></div>
+  <div class="fl" role="group" aria-label="{{ t.regal.filtrar }}">
+    <button type="button" data-f="" data-hash="pecas" aria-pressed="true">{{ t.regal.todas }}</button>
+    {% for k in pecas.kategorien %}<button type="button" data-f="{{ k.id }}" data-hash="{{ k.hashPt if sprache == 'pt' else k.hashEn }}" aria-pressed="false">{{ k[sprache] }}</button>{% endfor %}
+  </div>
+  <p class="st" aria-live="polite" data-pecas="{{ t.regal.pecas }}" data-de="{{ t.regal.de }}" data-a="{{ t.regal.a }}">{{ pecas.liste.length }} {{ t.regal.pecas }}</p>
+  <ul class="gi">
+    {% for p in pecas.liste %}<li data-k="{{ p.k }}" data-p="{{ p.preis }}"><span class="pl"><img src="/assets/img/pecas/{{ p.bild }}" alt="{{ p[sprache] }}, {{ t.regal.altPeca }}" loading="lazy" style="--w:{{ p.w }};--h:{{ p.h }}"></span><b>{{ p[sprache] }}</b><span class="eu">{{ p.preis | euro(sprache) }}</span></li>
+    {% endfor %}
+  </ul>
+  <button type="button" class="tl mehr" hidden>{{ t.regal.mais }}</button>
+</section>
+
+<section class="te">
+  <div class="tb"><img src="/assets/img/pintar/para-levar.webp" alt="{{ t.casa.alt }}" loading="lazy" width="1000" height="858"></div>
+  <div><h2>{{ t.casa.titel }}</h2><p>{{ t.casa.text }}</p><a class="bt" href="{{ t.levar }}">{{ t.casa.botao }}</a></div>
+</section>
+
+<section class="fa">
+  <h2>{{ t.saber.titel }}</h2>
+  <div>{% for f in t.saber.liste %}<details><summary>{{ f[0] }}</summary><p>{{ f[1] }}</p></details>
+    {% endfor %}<a class="tl" href="{{ t.faqUrl }}">{{ t.saber.alle }}</a></div>
+</section>
+
+<section class="en"><div><h2>{{ t.fim.titel }}</h2><p>{{ t.fim.text }}</p><a class="bt we" href="https://puraceramicalisboa.simplybook.it/v2/#book" target="_blank" rel="noopener">{{ t.reservar }}</a></div></section>
+<div class="lei"><a class="tl" href="#pecas">{{ t.leiste }}</a><a class="bt" href="https://puraceramicalisboa.simplybook.it/v2/#book" target="_blank" rel="noopener">{{ t.reservar }}</a></div>
+</main>

@@ -66,6 +66,12 @@ const sorted = [...sessions]
     return groups;
   });
 
+  // Preis: €18,50 (PT) oder €18.50 (EN), ohne Nachkommastellen bei glatten Preisen
+  eleventyConfig.addFilter("euro", (v, lang) => {
+    const s = Number(v).toFixed(2).replace(".00", "");
+    return "€" + (lang === "pt" ? s.replace(".", ",") : s);
+  });
+
   eleventyConfig.addPassthroughCopy("src/assets");
 
   eleventyConfig.addPassthroughCopy("src/.htaccess");

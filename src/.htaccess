@@ -3,10 +3,10 @@
 RewriteRule ^$ /pt/index.html [R=301,L]
 
 # Fix Google's automatic sitelinks
-RewriteRule ^gallery/?$ /pt/adultos.html [R=302,L]
-RewriteRule ^pt/inspiracao(\.html)?$ /pt/adultos.html [R=302,L]
-RewriteRule ^en/inspiration(\.html)?$ /en/adults.html [R=302,L]
-RewriteRule ^products/?$ /pt/ceramica-shop.html [R=301,L]
+RewriteRule ^gallery/?$ /pt/experiencias.html [R=302,L]
+RewriteRule ^pt/inspiracao(\.html)?$ /pt/experiencias.html [R=302,L]
+RewriteRule ^en/inspiration(\.html)?$ /en/experiences.html [R=302,L]
+RewriteRule ^products/?$ /pt/experiencias.html#pecas [R=301,NE,L]
 # Archivierte Seiten (Dez 2026)
 RewriteRule ^en/wine-and-clay\.html$ /en/workshops.html [R=301,L]
 RewriteRule ^en/news-wine-clay\.html$ /en/news.html [R=301,L]
@@ -26,6 +26,17 @@ RewriteRule ^pt/novidades-festa-(de-)?verao(\.html)?$ /pt/novidades.html [R=301,
 RewriteRule ^en/(news-)?summer-party(\.html)?$ /en/news.html [R=301,L]
 RewriteRule ^pt/voucher-barro(\.html)?$ /pt/voucher.html [R=301,L]
 RewriteRule ^en/voucher-pottery(\.html)?$ /en/voucher.html [R=301,L]
+
+# Alles zum Bemalen auf einer Seite (Dez 2026)
+RewriteRule ^pt/(adultos|criancas|especiais)(\.html)?$ /pt/experiencias.html [R=301,L]
+RewriteRule ^en/(adults|kids|specials)(\.html)?$ /en/experiences.html [R=301,L]
+RewriteRule ^pt/ceramica-shop(\.html)?$ /pt/experiencias.html#pecas [R=301,NE,L]
+RewriteRule ^en/ceramic-shop(\.html)?$ /en/experiences.html#pecas [R=301,NE,L]
+RewriteRule ^pt/(canecas|pratos|cozinha|vasos|decoracao|sazonal)(\.html)?$ /pt/experiencias.html#$1 [R=301,NE,L]
+RewriteRule ^pt/criancas-ceramica(\.html)?$ /pt/experiencias.html#criancas [R=301,NE,L]
+RewriteRule ^pt/ta[^/]+as(\.html)?$ /pt/experiencias.html#tacas [R=301,NE,L]
+RewriteRule ^en/(mugs|bowls|plates|kitchen|vases|decoration|seasonal)(\.html)?$ /en/experiences.html#$1 [R=301,NE,L]
+RewriteRule ^en/kids-ceramic(\.html)?$ /en/experiences.html#kids [R=301,NE,L]
 
 # HTML vor erneuter Verwendung auf Aktualität prüfen
 <IfModule mod_headers.c>
