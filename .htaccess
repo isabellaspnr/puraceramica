@@ -21,6 +21,12 @@ RewriteRule ^pt/aulas-continuas-modelagem-manual(\.html)?$ /pt/workshop-modelage
 RewriteRule ^en/(4-week-handbuilding-course|pottery-wheel-for-one)(\.html)?$ /en/workshops.html [R=302,L]
 RewriteRule ^pt/(curso-modelagem-manual-4-semanas|roda-oleiro-para-um)(\.html)?$ /pt/workshops.html [R=302,L]
 
+# Aufgeräumt (Dez 2026)
+RewriteRule ^pt/novidades-festa-(de-)?verao(\.html)?$ /pt/novidades.html [R=301,L]
+RewriteRule ^en/(news-)?summer-party(\.html)?$ /en/news.html [R=301,L]
+RewriteRule ^pt/voucher-barro(\.html)?$ /pt/voucher.html [R=301,L]
+RewriteRule ^en/voucher-pottery(\.html)?$ /en/voucher.html [R=301,L]
+
 # HTML vor erneuter Verwendung auf Aktualität prüfen
 <IfModule mod_headers.c>
   <FilesMatch "\.html$">
